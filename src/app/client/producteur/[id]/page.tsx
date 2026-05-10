@@ -39,7 +39,7 @@ export default function ArtisanPremiumProfilePage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <button onClick={() => router.back()}><ArrowLeft size={24} color="#1E3A5F" /></button>
           <h1 style={{ fontSize: 16, fontWeight: 800, color: '#1E3A5F', display: 'flex', alignItems: 'center', gap: 6 }}>
-            {artisan.companyName || artisan.farm}
+            {artisan.farm}
             {artisan.verified && <Check size={14} color="#fff" style={{ background: '#3B82F6', borderRadius: '50%', padding: 2 }} />}
           </h1>
         </div>
