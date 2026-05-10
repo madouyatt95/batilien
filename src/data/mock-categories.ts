@@ -2,6 +2,14 @@ import { Category } from '@/types';
 
 export const categories: Category[] = [
   {
+    id: 'prestations-services',
+    name: 'Prestations & Services',
+    icon: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=200&h=200&fit=crop',
+    color: '#059669',
+    bgColor: '#D1FAE5',
+    productCount: 15,
+  },
+  {
     id: 'ciment-beton',
     name: 'Ciment & Béton',
     icon: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=200&h=200&fit=crop',

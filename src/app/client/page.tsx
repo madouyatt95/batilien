@@ -76,6 +76,7 @@ export default function ClientHomePage() {
 
   const featuredProducts = products.filter(p => p.isAvailable).slice(0, 4);
   const recommendedProducts = products.filter(p => p.isAvailable).slice(0, 6);
+  const serviceProducts = products.filter(p => p.category === 'Prestations & Services' && p.isAvailable);
 
   // Autocomplétion
   const suggestions = useMemo(() => {
@@ -391,6 +392,36 @@ export default function ClientHomePage() {
           ))}
         </div>
       </div>
+
+      {/* ═══ PRESTATIONS D'ARTISANS ═══ */}
+      {serviceProducts.length > 0 && (
+        <div className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontSize: 20 }}>👷</span> Prestations & Services
+            </h3>
+            <button className={styles.seeAll} onClick={() => router.push('/client/recherche?cat=prestations-services')}>Voir tout</button>
+          </div>
+          <div className={styles.offersScroll}>
+            {serviceProducts.map(product => (
+              <div key={product.id} className={styles.offerCard} onClick={() => router.push(`/client/produit/${product.id}`)} style={{ border: '2px solid #D1FAE5' }}>
+                <div className={styles.offerImage}>
+                  <img src={product.images[0]} alt={product.name} />
+                  <span style={{ position: 'absolute', top: 8, left: 8, background: '#059669', color: '#fff', padding: '2px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700 }}>Service</span>
+                  <button className={styles.favBtn} onClick={e => { e.stopPropagation(); toggleFavorite(product.id); }}>
+                    <Heart size={14} fill={favorites.includes(product.id) ? '#EF4444' : 'none'} color={favorites.includes(product.id) ? '#EF4444' : '#6B7280'} />
+                  </button>
+                </div>
+                <div className={styles.offerBody}>
+                  <p className={styles.offerName}>{product.name}</p>
+                  <p className={styles.offerPrice}>{formatPrice(product.price)} / {product.unit}</p>
+                  <p className={styles.offerLoc}><MapPin size={11} /> Par {product.artisanName}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ═══ MEILLEURES VENTES ═══ */}
       <div className={styles.section}>
