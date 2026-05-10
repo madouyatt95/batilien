@@ -236,10 +236,29 @@ const IconChartFilled = () => (
   </svg>
 );
 
+const IconReelsOutline = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+    <line x1="7" y1="2" x2="7" y2="22"/>
+    <line x1="17" y1="2" x2="17" y2="22"/>
+    <line x1="2" y1="12" x2="22" y2="12"/>
+    <line x1="2" y1="7" x2="7" y2="7"/>
+    <line x1="2" y1="17" x2="7" y2="17"/>
+    <line x1="17" y1="17" x2="22" y2="17"/>
+    <line x1="17" y1="7" x2="22" y2="7"/>
+  </svg>
+);
+const IconReelsFilled = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M19.82 2H4.18A2.18 2.18 0 002 4.18v15.64A2.18 2.18 0 004.18 22h15.64A2.18 2.18 0 0022 19.82V4.18A2.18 2.18 0 0019.82 2zM7 20H4V4h3v16zm13 0h-3V4h3v16z"/>
+    <path d="M10 8l5 4-5 4V8z"/>
+  </svg>
+);
+
 export const buyerNavItems: NavItem[] = [
   { href: '/client', label: 'Feed', icon: <IconHomeOutline />, activeIcon: <IconHomeFilled /> },
   { href: '/client/recherche', label: 'Explorer', icon: <IconSearchOutline />, activeIcon: <IconSearchFilled /> },
-  { href: '/client/appels-offres', label: 'Devis', icon: <IconPlusOutline />, activeIcon: <IconPlusFilled /> },
+  { href: '/client/reels', label: 'Reels', icon: <IconReelsOutline />, activeIcon: <IconReelsFilled /> },
   { href: '/client/favoris', label: 'Activité', icon: <IconHeartOutline />, activeIcon: <IconHeartFilled /> },
   { href: '/client/profil', label: 'Profil', icon: <IconUserOutline />, activeIcon: <IconUserFilled /> },
 ];
