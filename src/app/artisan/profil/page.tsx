@@ -12,7 +12,7 @@ type Panel = null | 'infos' | 'paiement' | 'adresses' | 'securite' | 'notifs' | 
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-function ProducteurProfilContent() {
+function ArtisanProfilContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialPanel = (searchParams.get('panel') as Panel) || null;
@@ -36,8 +36,8 @@ function ProducteurProfilContent() {
   const [isRecording, setIsRecording] = useState(false);
   const [voiceMessages, setVoiceMessages] = useState<{id: string, duration: number, playing: boolean}[]>([]);
   const [chatMessages, setChatMessages] = useState<{id: string, from: 'me'|'other', text?: string, voice?: {duration: number}, time: string}[]>([
-    { id: '1', from: 'other', text: 'Bonjour, je voudrais savoir si vos mangues Kent sont toujours disponibles ?', time: '10:42' },
-    { id: '2', from: 'other', text: 'Je voudrais commander 5 kg de mangues.', time: '10:43' },
+    { id: '1', from: 'other', text: 'Bonjour, j\'ai vu votre profil. Êtes-vous disponible pour un devis carrelage ?', time: '10:42' },
+    { id: '2', from: 'other', text: 'C\'est pour un appartement T3 à rénover, environ 65m².', time: '10:43' },
   ]);
   const [verificationStatus, setVerificationStatus] = useState<'none'|'pending'|'verified'>('none');
 
@@ -51,7 +51,7 @@ function ProducteurProfilContent() {
       { label: 'Email', key: 'email' as const },
       { label: 'Téléphone', key: 'phone' as const },
       { label: 'Adresse', key: 'address' as const },
-      { label: 'Taille exploitation', key: 'experience' as const },
+      { label: 'Expérience', key: 'experience' as const },
     ];
     const toggleSpec = (s: string) => setSelectedSpecialties(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
     return (
@@ -91,7 +91,7 @@ function ProducteurProfilContent() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {specializations.length > 0 ? specializations.map(s => (
                   <span key={s} style={{ padding: '8px 14px', background: 'var(--surface)', borderRadius: 8, border: '1px solid var(--border)', fontSize: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 18 }}>🌾</span>
+                    <span style={{ fontSize: 18 }}>🛠️</span>
                     {s}
                   </span>
                 )) : (
@@ -113,7 +113,7 @@ function ProducteurProfilContent() {
                   ))}
                 </div>
                 <input 
-                  placeholder="Ajouter un produit (ex: Tomate) et appuyer sur Entrée" 
+                  placeholder="Ajouter un produit (ex: Ciment) et appuyer sur Entrée" 
                   onKeyDown={e => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
@@ -190,7 +190,7 @@ function ProducteurProfilContent() {
   // ═══ PANEL: Adresses ═══
   if (panel === 'adresses') {
     const [addrs, setAddrs] = useState([
-      { id: 1, label: '🌾 Exploitation', detail: `${producer.city}, Sénégal — ${producer.experience}`, isDefault: true },
+      { id: 1, label: '🏢 Atelier / Dépôt', detail: `${producer.city}, Sénégal — ${producer.experience}`, isDefault: true },
       { id: 2, label: '🏠 Domicile', detail: 'Quartier Saré Moussa, Kolda', isDefault: false },
     ]);
     const [showAddAddr, setShowAddAddr] = useState(false);
@@ -374,10 +374,10 @@ function ProducteurProfilContent() {
   // ═══ PANEL: Notifications ═══
   if (panel === 'notifs') {
     const [notifs, setNotifs] = useState([
-      { id: 1, title: 'Nouvelle commande', desc: 'Vous avez reçu une commande de 12 000 FCFA de Fatou Diop.', time: 'Il y a 10 min', unread: true, icon: '📦' },
-      { id: 2, title: 'Stock faible', desc: 'Attention: Le stock de "Mangues Kent" est presque épuisé (12 Kg restants).', time: 'Il y a 2h', unread: true, icon: '⚠️' },
-      { id: 3, title: 'Paiement reçu', desc: 'Le virement de 245 000 FCFA a été traité avec succès.', time: 'Hier', unread: false, icon: '💰' },
-      { id: 4, title: 'Avis client', desc: 'Un acheteur a laissé un avis 5 étoiles sur "Riz Local Étuvé".', time: 'Il y a 2j', unread: false, icon: '⭐' }
+      { id: 1, title: 'Nouveau devis demandé', desc: 'Vous avez reçu une demande de devis pour un chantier carrelage de 12 000 FCFA.', time: 'Il y a 10 min', unread: true, icon: '📝' },
+      { id: 2, title: 'Stock faible', desc: 'Attention: Le stock de "Ciment CEM II" est presque épuisé (5 sacs restants).', time: 'Il y a 2h', unread: true, icon: '⚠️' },
+      { id: 3, title: 'Paiement reçu', desc: 'Le virement de 245 000 FCFA pour le chantier Mermoz a été traité avec succès.', time: 'Hier', unread: false, icon: '💰' },
+      { id: 4, title: 'Avis client', desc: 'Un client a laissé un avis 5 étoiles sur "Rénovation salle de bain".', time: 'Il y a 2j', unread: false, icon: '⭐' }
     ]);
     return (
       <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
@@ -416,9 +416,9 @@ function ProducteurProfilContent() {
   // ═══ PANEL: Messages ═══
   if (panel === 'messages') {
     const msgs = [
-      { id: 1, from: 'Fatou Diop', lastMsg: 'Je voudrais commander 5 kg de mangues', time: 'Il y a 1h', unread: true },
-      { id: 2, from: 'Moussa Ndiaye', lastMsg: 'Merci pour la livraison rapide !', time: 'Hier', unread: false },
-      { id: 3, from: 'Support batilien', lastMsg: 'Votre profil a été vérifié avec succès.', time: 'Il y a 3j', unread: false },
+      { id: 1, from: 'Fatou Diop', lastMsg: 'Je voudrais un devis pour une rénovation salle de bain', time: 'Il y a 1h', unread: true },
+      { id: 2, from: 'Moussa Ndiaye', lastMsg: 'Merci, le chantier est terminé !', time: 'Hier', unread: false },
+      { id: 3, from: 'Support BâtiLien', lastMsg: 'Votre profil a été vérifié avec succès.', time: 'Il y a 3j', unread: false },
     ];
     return (
       <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
@@ -627,7 +627,7 @@ function ProducteurProfilContent() {
 
   const activityMenu = [
     { label: 'Mes commandes', icon: <Package size={20} />, action: () => router.push('/artisan/commandes') },
-    { label: 'Mes produits', icon: <BarChart3 size={20} />, action: () => router.push('/artisan/produits') },
+    { label: 'Mes services', icon: <BarChart3 size={20} />, action: () => router.push('/artisan/produits') },
     { label: 'Statistiques', icon: <BarChart3 size={20} />, action: () => router.push('/artisan/statistiques') },
     { label: 'Messages', icon: <MessageCircle size={20} />, action: () => setPanel('messages'), badge: 1 },
     { label: 'Notifications', icon: <Bell size={20} />, action: () => setPanel('notifs') },
@@ -648,7 +648,7 @@ function ProducteurProfilContent() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 6 }}>{producer.name}</h2>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.2)', padding: '4px 12px', borderRadius: 20, marginBottom: 6 }}>
           <ShieldCheck size={14} color="#22C55E" />
-          <span style={{ fontSize: 12, color: '#fff', fontWeight: 600 }}>Producteur vérifié</span>
+          <span style={{ fontSize: 12, color: '#fff', fontWeight: 600 }}>Artisan vérifié</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, marginTop: 4 }}>
           <Star size={14} color="#FBBF24" fill="#FBBF24" />
@@ -658,9 +658,9 @@ function ProducteurProfilContent() {
       </div>
 
       <div style={{ padding: 20 }}>
-        {/* Farm Info */}
+        {/* Company Info */}
         <div className="card" style={{ padding: 16, marginBottom: 20 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>🌾 Mon exploitation</h3>
+          <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>🏗️ Mon entreprise</h3>
           {[
             { icon: <MapPin size={16} />, label: `${producer.city}, Sénégal` },
             { icon: <span>📐</span>, label: producer.experience },
@@ -671,7 +671,7 @@ function ProducteurProfilContent() {
             </div>
           ))}
           <div style={{ padding: '10px 0' }}>
-            <span style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>🌾 Spécialisation</span>
+            <span style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>🛠️ Spécialisation</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {specializations.length > 0 ? specializations.map(s => (
                 <span key={s} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 13, fontWeight: 700, background: 'var(--primary)', color: '#fff' }}>{s}</span>
@@ -681,7 +681,7 @@ function ProducteurProfilContent() {
             </div>
           </div>
           <div style={{ padding: '10px 0' }}>
-            <span style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>🌿 Spécialités produits</span>
+            <span style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>🛠️ Spécialités services</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {selectedSpecialties.map(s => (
                 <span key={s} style={{ padding: '4px 10px', borderRadius: 16, fontSize: 11, fontWeight: 600, background: 'var(--primary-light)', color: 'var(--primary)' }}>{s}</span>
@@ -738,10 +738,10 @@ function ProducteurProfilContent() {
   );
 }
 
-export default function ProducteurProfilPage() {
+export default function ArtisanProfilPage() {
   return (
     <Suspense fallback={<div style={{ padding: 40 }}>Chargement...</div>}>
-      <ProducteurProfilContent />
+      <ArtisanProfilContent />
     </Suspense>
   );
 }

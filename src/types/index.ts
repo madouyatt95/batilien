@@ -59,14 +59,18 @@ export interface Tender {
   id: string;
   buyerName: string;
   buyerCompany: string;
-  product: string;
-  quantity: number;
-  unit: string;
+  product?: string;
+  serviceType?: string;
+  quantity?: number;
+  unit?: string;
+  location?: string;
+  deliveryLocation?: string;
   maxBudget: number;
   deadline: string;
-  deliveryLocation: string;
   description: string;
-  status: 'ouvert' | 'attribue' | 'expire' | 'fermé';
+  documents?: string[];
+  artisansNeeded?: number;
+  status: 'ouvert' | 'en_analyse' | 'attribue' | 'termine' | 'ferm\u00e9';
   bidsCount: number;
   createdAt: string;
 }
@@ -75,8 +79,8 @@ export interface TenderBid {
   id: string;
   tenderId: string;
   artisanName: string;
-  pricePerUnit: number;
-  availableQuantity: number;
+  priceEstimate: number;
+  availabilityDate: string;
   message: string;
   createdAt: string;
 }

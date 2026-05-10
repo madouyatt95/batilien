@@ -10,8 +10,8 @@ import RatingModal from '@/components/ui/RatingModal';
 const stepIcons = [Package, Clock, Truck, CheckCircle2];
 const stepLabels = ['Commande confirmée', 'En préparation', 'En livraison', 'Livrée'];
 const stepDescs = [
-  'Votre commande a été acceptée par le producteur',
-  'Le producteur prépare vos produits',
+  'Votre commande a été acceptée par l\'artisan',
+  'L\'artisan prépare votre commande',
   'Le livreur est en route vers vous',
   'Commande livrée avec succès',
 ];

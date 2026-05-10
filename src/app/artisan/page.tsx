@@ -11,7 +11,7 @@ import BatiLienLogo from '@/components/ui/Logo';
 import { useGalsenRegions } from '@/hooks/useGalsenAPI';
 import { useWeather } from '@/hooks/useWeather';
 
-export default function ProducteurDashboard() {
+export default function ArtisanDashboard() {
   const { user } = useAuth();
   const router = useRouter();
   const [showBalance, setShowBalance] = useState(true);
@@ -71,7 +71,7 @@ export default function ProducteurDashboard() {
       </div>
 
       <div style={{ padding: 20 }}>
-        {/* Greeting avec photo producteur */}
+        {/* Greeting avec photo artisan */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
           <img
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"

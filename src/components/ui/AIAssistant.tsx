@@ -12,21 +12,21 @@ interface Message {
 const initialMessages: Message[] = [
   {
     role: 'assistant',
-    content: 'Salam ! 👋 Je suis votre assistant batilien. Comment puis-je vous aider aujourd\'hui ?',
+    content: 'Salam ! \u{1F44B} Je suis votre assistant BâtiLien. Comment puis-je vous aider aujourd\'hui ?',
     options: [
-      { label: 'Trouver le meilleur prix', icon: '💰' },
-      { label: 'Comparer les producteurs', icon: '📊' },
-      { label: 'Optimiser mes coûts', icon: '📉' },
-      { label: 'Proposer des alternatives', icon: '🔄' },
+      { label: 'Trouver le meilleur prix', icon: '\u{1F4B0}' },
+      { label: 'Comparer les artisans', icon: '\u{1F4CA}' },
+      { label: 'Optimiser mes coûts', icon: '\u{1F4C9}' },
+      { label: 'Proposer des alternatives', icon: '\u{1F504}' },
     ]
   }
 ];
 
 const aiResponses: Record<string, string> = {
-  'Trouver le meilleur prix': '💰 **Analyse des prix en cours...**\n\nVoici les meilleurs prix actuels :\n\n🧅 **Oignons** : 350F/Kg chez Alpha Ndiaye (Thiès) — *le moins cher du marché (-12%)*\n🍅 **Tomates** : 500F/Kg chez Ousmane Diallo (Fatick)\n🥭 **Mangues Kent** : 800F/Kg chez Amadou Ba (Kolda)\n\n💡 **Mon conseil** : Commandez les oignons chez Alpha et groupez avec les tomates de Ousmane pour économiser sur le transport !',
-  'Comparer les producteurs': '📊 **Comparaison des producteurs de votre zone :**\n\n⭐ **Amadou Ba** (Kolda)\n• Note : 4.7/5 • Fiabilité : 98%\n• Spécialité : Mangues, Céréales\n\n⭐ **Mariama Sow** (Ziguinchor)\n• Note : 4.8/5 • Fiabilité : 99%\n• Spécialité : Miel Bio, Volaille\n\n⭐ **Alpha Ndiaye** (Thiès)\n• Note : 4.3/5 • Fiabilité : 92%\n• Spécialité : Oignons, Pommes de terre\n\n🏆 **Recommandation** : Pour la qualité, privilégiez Mariama Sow. Pour le prix, Alpha Ndiaye.',
-  'Optimiser mes coûts': '📉 **Analyse de vos habitudes d\'achat :**\n\n🔍 Vous achetez souvent des tomates et oignons séparément.\n\n💡 **3 conseils pour réduire vos coûts :**\n\n1️⃣ **Groupage** : Combinez vos commandes d\'oignons et tomates. Économie estimée : **-15% sur le transport**.\n2️⃣ **Achat en gros** : Passez à 100Kg d\'oignons pour débloquer le prix négocié à 300F/Kg au lieu de 400F.\n3️⃣ **Saisonnalité** : Les mangues seront 30% moins chères dans 2 semaines (pic de récolte à Kolda).\n\n💰 **Économie totale estimée : 45 000 FCFA/mois**',
-  'Proposer des alternatives': '🔄 **Alternatives intelligentes :**\n\nSi vous cherchez des **tomates** mais le prix est trop élevé :\n→ 🍅 Les **tomates cerises** de Mariama Sow sont 20% moins chères\n→ 🫙 La **purée de tomate artisanale** (Coopérative Casamance) offre un meilleur rapport qualité/prix pour la cuisine\n\nSi vous cherchez du **mil** :\n→ 🌾 Le **fonio** est une alternative nutritive à prix comparable\n→ 🌽 Le **maïs local** est actuellement 25% moins cher\n\n💡 **Astuce** : Activez les alertes de prix pour être notifié quand vos produits favoris baissent !',
+  'Trouver le meilleur prix': '\u{1F4B0} **Analyse des prix en cours...**\n\nVoici les meilleurs prix actuels :\n\n\u{1F9F1} **Ciment CEM II** : 3 800F/sac chez Alpha Matériaux (Thiès) — *le moins cher du marché (-12%)*\n\u{1F9F0} **Fer à béton T12** : 4 500F/barre chez Diallo Électricité (Fatick)\n\u{1F3A8} **Peinture Acrylique 15L** : 18 000F chez Ba BTP (Kolda)\n\n\u{1F4A1} **Mon conseil** : Commandez le ciment chez Alpha et groupez avec le fer pour économiser sur le transport !',
+  'Comparer les artisans': '\u{1F4CA} **Comparaison des artisans de votre zone :**\n\n\u{2B50} **Amadou Ba** (Kolda)\n• Note : 4.7/5 • Fiabilité : 98%\n• Spécialité : Gros Œuvre, Rénovation\n\n\u{2B50} **Mariama Sow** (Ziguinchor)\n• Note : 4.8/5 • Fiabilité : 99%\n• Spécialité : Peinture, Décoration\n\n\u{2B50} **Alpha Ndiaye** (Thiès)\n• Note : 4.3/5 • Fiabilité : 92%\n• Spécialité : Matériaux, Fourniture\n\n\u{1F3C6} **Recommandation** : Pour la qualité, privilégiez Mariama Sow. Pour le prix, Alpha Ndiaye.',
+  'Optimiser mes coûts': '\u{1F4C9} **Analyse de vos habitudes d\'achat :**\n\n\u{1F50D} Vous commandez souvent des prestations carrelage et peinture séparément.\n\n\u{1F4A1} **3 conseils pour réduire vos coûts :**\n\n1\u{FE0F}\u{20E3} **Groupage** : Combinez vos travaux carrelage et peinture sur un même artisan. Économie estimée : **-15% sur le déplacement**.\n2\u{FE0F}\u{20E3} **Volume** : Commandez vos matériaux en gros pour débloquer le tarif négocié.\n3\u{FE0F}\u{20E3} **Saisonnalité** : Les artisans sont plus disponibles en janvier-février (tarifs -20%).\n\n\u{1F4B0} **Économie totale estimée : 45 000 FCFA/mois**',
+  'Proposer des alternatives': '\u{1F504} **Alternatives intelligentes :**\n\nSi vous cherchez un **plombier** mais le tarif est trop élevé :\n\u{2192} \u{1F6E0}\u{FE0F} Un **plombier junior** certifié BâtiLien peut proposer -25%\n\u{2192} \u{1F4E6} Optez pour un **pack plomberie + électricité** groupé\n\nSi vous cherchez du **carrelage grès cérame** :\n\u{2192} \u{1F3A8} Le **grès émaillé** est une alternative esthétique à -30%\n\u{2192} \u{1F9F1} Le **carrelage PVC** offre un excellent rapport qualité/prix\n\n\u{1F4A1} **Astuce** : Activez les alertes de prix pour être notifié quand vos matériaux favoris baissent !',
 };
 
 export default function AIAssistant() {
@@ -46,7 +46,7 @@ export default function AIAssistant() {
     setIsTyping(true);
 
     setTimeout(() => {
-      const response = aiResponses[option] || 'Je suis en train d\'analyser votre demande. Fonctionnalité en développement ! 🚧';
+      const response = aiResponses[option] || 'Je suis en train d\'analyser votre demande. Fonctionnalité en développement ! \u{1F6A7}';
       setMessages(prev => [...prev, { role: 'assistant', content: response }]);
       setIsTyping(false);
     }, 1500);
@@ -65,18 +65,18 @@ export default function AIAssistant() {
       const keywords = inputValue.toLowerCase();
       let response = '';
       if (keywords.includes('prix') || keywords.includes('combien') || keywords.includes('cher')) {
-        response = '💰 D\'après mon analyse en temps réel, les meilleurs prix pour votre recherche :\n\n• **Oignons** : à partir de 350F/Kg (Alpha Trading, Thiès)\n• **Tomates** : à partir de 500F/Kg (Ferme du Saloum, Fatick)\n\nSouhaitez-vous que je lance une négociation automatique ?';
+        response = '\u{1F4B0} D\'après mon analyse en temps réel, les meilleurs prix pour votre recherche :\n\n• **Ciment CEM II** : à partir de 3 800F/sac (Alpha Matériaux, Thiès)\n• **Fer à béton** : à partir de 4 500F/barre (Diallo Électricité, Fatick)\n\nSouhaitez-vous que je lance une négociation automatique ?';
       } else if (keywords.includes('livraison') || keywords.includes('transport')) {
-        response = '🚛 Pour optimiser votre livraison, je recommande le groupage avec d\'autres acheteurs de votre zone. Prochaine livraison groupée vers Dakar : **Mercredi 15 Mai**. Économie estimée : **-40% sur le transport**.';
+        response = '\u{1F69B} Pour optimiser votre livraison, je recommande le groupage avec d\'autres clients de votre zone. Prochaine livraison groupée vers Dakar : **Mercredi 15 Mai**. Économie estimée : **-40% sur le transport**.';
       } else {
-        response = `🤖 J'ai bien noté votre demande : "${inputValue}". \n\nJe suis en train d'analyser les données du marché pour vous donner la meilleure réponse. En attendant, voici quelques actions rapides :`;
+        response = `\u{1F916} J'ai bien noté votre demande : "${inputValue}". \n\nJe suis en train d'analyser les données du marché pour vous donner la meilleure réponse. En attendant, voici quelques actions rapides :`;
       }
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: response,
         options: [
-          { label: 'Trouver le meilleur prix', icon: '💰' },
-          { label: 'Optimiser mes coûts', icon: '📉' },
+          { label: 'Trouver le meilleur prix', icon: '\u{1F4B0}' },
+          { label: 'Optimiser mes coûts', icon: '\u{1F4C9}' },
         ]
       }]);
       setIsTyping(false);
@@ -113,7 +113,7 @@ export default function AIAssistant() {
               <Bot size={20} color="#fff" />
             </div>
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: '#F8FAFC' }}>AgriBot IA</h3>
+              <h3 style={{ fontSize: 14, fontWeight: 700, color: '#F8FAFC' }}>BâtiBot IA</h3>
               <p style={{ fontSize: 11, color: '#38BDF8' }}>● En ligne — Assistant Premium</p>
             </div>
             <button onClick={() => setIsOpen(false)} style={{ color: '#94A3B8', background: 'none', border: 'none', padding: 4 }}>

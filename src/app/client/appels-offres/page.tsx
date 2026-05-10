@@ -18,14 +18,14 @@ export interface MockBid {
 
 const initialMockBids: Record<string, MockBid[]> = {
   'tender-1': [
-    { id: 'b1', producerName: 'Amadou Ba', farmName: 'Ferme Ba', region: 'Kolda', pricePerUnit: 420, quantity: 2000, rating: 4.8, message: 'Mangues Kent bio, récolte prévue mi-juin. Livraison en 3 lots possible.' },
-    { id: 'b2', producerName: 'Ousmane Diallo', farmName: 'Ferme du Saloum', region: 'Fatick', pricePerUnit: 450, quantity: 1500, rating: 4.6, message: 'Qualité export garantie, calibre 400-600g.' },
+    { id: 'b1', producerName: 'Amadou Ba', farmName: 'Ba BTP', region: 'Kolda', pricePerUnit: 420, quantity: 2000, rating: 4.8, message: 'Spécialiste gros œuvre, 15 ans d\'expérience. Assurance décennale incluse.' },
+    { id: 'b2', producerName: 'Ousmane Diallo', farmName: 'Diallo Électricité', region: 'Fatick', pricePerUnit: 450, quantity: 1500, rating: 4.6, message: 'Qualité garantie, normes NF C 15-100. Délai respecté.' },
     { id: 'b3', producerName: 'Ibrahima Seck', farmName: 'Verger Casamance', region: 'Ziguinchor', pricePerUnit: 380, quantity: 2000, rating: 4.3, message: 'Prix compétitif, transport inclus depuis Ziguinchor.' },
-    { id: 'b4', producerName: 'Mariama Ndiaye', farmName: 'Exploitation Niayes', region: 'Thiès', pricePerUnit: 500, quantity: 800, rating: 4.9, message: 'Mangues premium sans pesticides, certifiées bio.' },
+    { id: 'b4', producerName: 'Mariama Ndiaye', farmName: 'Ndiaye Déco', region: 'Thiès', pricePerUnit: 500, quantity: 800, rating: 4.9, message: 'Finition haut de gamme, peinture écologique certifiée.' },
   ],
   'tender-2': [
     { id: 'b5', producerName: 'Alpha Ndiaye', farmName: 'Alpha Trading', region: 'Thiès', pricePerUnit: 400, quantity: 5000, rating: 4.5, message: 'Stock complet disponible, qualité export.' },
-    { id: 'b6', producerName: 'Cheikh Diop', farmName: 'Diop & Fils', region: 'Thiès', pricePerUnit: 430, quantity: 3000, rating: 4.4, message: 'Oignons calibre 60-80mm, stockage frigorifique.' },
+    { id: 'b6', producerName: 'Cheikh Diop', farmName: 'Diop & Fils Plomberie', region: 'Thiès', pricePerUnit: 430, quantity: 3000, rating: 4.4, message: 'Matériaux haute gamme, garantie 10 ans. Intervention sous 48h.' },
   ],
 };
 
@@ -47,11 +47,11 @@ export default function AppelsOffresAcheteurPage() {
       if (currentBids.length > 5) return;
       const newBid: MockBid = {
         id: `b_live_${Date.now()}`,
-        producerName: `Nouveau Producteur ${currentBids.length + 1}`,
-        farmName: 'Ferme Locale',
+        producerName: `Nouvel Artisan ${currentBids.length + 1}`,
+        farmName: 'Entreprise Locale',
         region: 'Dakar',
         pricePerUnit: (currentBids[0]?.pricePerUnit || 400) - 10,
-        quantity: selectedTender.quantity,
+        quantity: selectedTender.quantity || 1,
         rating: 4.9,
         message: 'Offre compétitive en direct ! Prêt à livrer.',
         isNew: true
@@ -66,17 +66,17 @@ export default function AppelsOffresAcheteurPage() {
 
   const [tenders, setTenders] = useState<Tender[]>([
     {
-      id: 'tender-1', buyerName: 'Chef', buyerCompany: 'Restaurant La Fourchette',
-      product: 'Mangues Kent', quantity: 2000, unit: 'Kg', maxBudget: 900000,
-      deadline: '2024-06-20', deliveryLocation: 'Almadies, Dakar',
-      description: 'Mangues Kent mûres, calibre moyen à gros. Livraison en 3 lots échelonnés.',
+      id: 'tender-1', buyerName: 'Chef de chantier', buyerCompany: 'Immobilière Sacré-Coeur',
+      product: 'Sous-traitance Peinture — Immeuble R+3', quantity: 1, unit: 'Lot', maxBudget: 3500000,
+      deadline: '2024-06-20', deliveryLocation: 'Sacré-Coeur, Dakar',
+      description: 'Peinture intérieure et extérieure d\'un immeuble R+3. 12 appartements. Fourniture et main d\'oeuvre.',
       status: 'ouvert', bidsCount: 4, createdAt: '2024-05-15',
     },
     {
-      id: 'tender-2', buyerName: 'Chef', buyerCompany: 'Restaurant La Fourchette',
-      product: 'Oignons Rosés', quantity: 5000, unit: 'Kg', maxBudget: 2250000,
-      deadline: '2024-07-01', deliveryLocation: 'Almadies, Dakar',
-      description: 'Oignons rosés de Thiès pour conservation longue durée. Qualité export exigée.',
+      id: 'tender-2', buyerName: 'Directeur Travaux', buyerCompany: 'SCI Les Almadies Résidences',
+      product: 'Lot Plomberie — Résidence 20 appts', quantity: 1, unit: 'Lot', maxBudget: 8500000,
+      deadline: '2024-07-01', deliveryLocation: 'Les Almadies, Dakar',
+      description: 'Installation plomberie complète : alimentation eau, évacuation, pose sanitaires. Plans disponibles.',
       status: 'ouvert', bidsCount: 2, createdAt: '2024-05-18',
     },
   ]);
@@ -90,7 +90,7 @@ export default function AppelsOffresAcheteurPage() {
     if (!signatureModal.tenderId) return;
     setTenders(prev => prev.map(t => t.id === signatureModal.tenderId ? { ...t, status: 'fermé' } : t));
     setSignatureModal({ open: false, tenderId: null, bid: null });
-    showToast('🎉 Contrat signé avec succès ! Le producteur a été notifié.');
+    showToast('🎉 Contrat signé avec succès ! L\'artisan a été notifié.');
   };
 
   const startDrawing = (e: React.MouseEvent | React.TouchEvent) => {
@@ -154,7 +154,7 @@ export default function AppelsOffresAcheteurPage() {
             <h2 style={{ fontSize: 17, fontWeight: 800 }}>Marché de Gros B2B</h2>
           </div>
           <p style={{ fontSize: 13, opacity: 0.9, lineHeight: 1.5 }}>
-            Publiez vos besoins en volume. Les producteurs certifiés batilien vous enverront leurs meilleures offres de prix.
+            Publiez vos besoins. Les artisans certifiés BâtiLien vous enverront leurs meilleures offres.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export default function AppelsOffresAcheteurPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
               <div>
                 <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 2 }}>{tender.product}</h4>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{tender.quantity.toLocaleString()} {tender.unit} demandés</p>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{(tender.quantity || 1).toLocaleString()} {tender.unit || 'Lot'} demandés</p>
               </div>
               <span style={{ background: '#D1FAE5', color: '#065F46', padding: '4px 10px', borderRadius: 8, fontSize: 12, fontWeight: 700 }}>
                 Ouvert
@@ -212,14 +212,14 @@ export default function AppelsOffresAcheteurPage() {
               </button>
             </div>
 
-            <form onSubmit={e => { e.preventDefault(); setShowModal(false); showToast('✅ Appel d\'offres publié ! Les producteurs Premium seront notifiés.'); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <form onSubmit={e => { e.preventDefault(); setShowModal(false); showToast('✅ Appel d\'offres publié ! Les artisans Premium seront notifiés.'); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div>
                 <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Produit recherché</label>
-                <input required placeholder="Ex: Mangues Kent, Oignons..." style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)' }} />
+                <input required placeholder="Ex: Peinture immeuble, Plomberie..." style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)' }} />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Quantité (Kg)</label>
+                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Quantité (Lot)</label>
                   <input required type="number" placeholder="Ex: 5000" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)' }} />
                 </div>
                 <div>
@@ -262,7 +262,7 @@ export default function AppelsOffresAcheteurPage() {
                 <X size={20} />
               </button>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedTender.quantity.toLocaleString()} {selectedTender.unit} demandés • Budget max : {formatPrice(selectedTender.maxBudget)}</p>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{(selectedTender.quantity || 1).toLocaleString()} {selectedTender.unit || 'Lot'} demandés • Budget max : {formatPrice(selectedTender.maxBudget)}</p>
 
             {(liveBids[selectedTender.id] || []).sort((a, b) => a.pricePerUnit - b.pricePerUnit).map((bid, i) => (
               <div key={bid.id} className="card" style={{ padding: 16, marginBottom: 12, border: i === 0 ? '2px solid var(--success)' : '1px solid transparent', animation: bid.isNew ? 'slideUp 0.5s ease' : 'none', background: bid.isNew ? '#F0FDF4' : '#fff' }}>
@@ -313,7 +313,7 @@ export default function AppelsOffresAcheteurPage() {
             <div style={{ background: 'var(--surface)', padding: 16, borderRadius: 12, marginBottom: 20 }}>
               <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 8 }}>Résumé de l'accord B2B</p>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <span style={{ fontWeight: 600 }}>Producteur :</span>
+                <span style={{ fontWeight: 600 }}>Artisan :</span>
                 <span>{signatureModal.bid.producerName}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>

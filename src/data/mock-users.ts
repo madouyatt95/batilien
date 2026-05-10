@@ -5,7 +5,7 @@ export const demoAccounts = {
     email: 'abdoulaye@batilien.sn',
     password: 'demo123',
   },
-  producteur: {
+  artisan: {
     email: 'moussa@batilien.sn',
     password: 'demo123',
   },

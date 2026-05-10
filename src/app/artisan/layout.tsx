@@ -1,7 +1,7 @@
 'use client';
 import BottomNav, { producerNavItems } from '@/components/ui/BottomNav';
 
-export default function ProducteurLayout({ children }: { children: React.ReactNode }) {
+export default function ArtisanLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <main className="page">{children}</main>

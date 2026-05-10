@@ -2,7 +2,7 @@
 
 import { adminStats, salesData, topProducts, regionSales, recentActivity, alerts } from '@/data/mock-orders';
 import { formatPrice } from '@/lib/utils';
-import { Users, Tractor, ShoppingBag, TrendingUp, TrendingDown, DollarSign, Percent, Download, Calendar, CheckCircle } from 'lucide-react';
+import { Users, Wrench, ShoppingBag, TrendingUp, TrendingDown, DollarSign, Percent, Download, Calendar, CheckCircle } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function AdminDashboard() {
@@ -11,8 +11,8 @@ export default function AdminDashboard() {
 
   const kpis = [
     { label: 'Utilisateurs totaux', value: stats.totalUsers.toLocaleString(), growth: 18, icon: <Users size={20} />, bg: '#EAF7EF', color: '#0B6B32' },
-    { label: 'Producteurs', value: stats.totalArtisans.toLocaleString(), growth: 15, icon: <Tractor size={20} />, bg: '#FFF7ED', color: '#F97316' },
-    { label: 'Acheteurs', value: stats.totalBuyers.toLocaleString(), growth: 21, icon: <Users size={20} />, bg: '#EFF6FF', color: '#3B82F6' },
+    { label: 'Artisans', value: stats.totalArtisans.toLocaleString(), growth: 15, icon: <Wrench size={20} />, bg: '#FFF7ED', color: '#F97316' },
+    { label: 'Clients', value: stats.totalBuyers.toLocaleString(), growth: 21, icon: <Users size={20} />, bg: '#EFF6FF', color: '#3B82F6' },
     { label: 'Commandes totales', value: stats.totalOrders.toLocaleString(), growth: 22, icon: <ShoppingBag size={20} />, bg: '#F0FDF4', color: '#22C55E' },
     { label: 'Ventes totales', value: formatPrice(stats.totalSales), growth: 25, icon: <DollarSign size={20} />, bg: '#EAF7EF', color: '#0B6B32' },
     { label: 'Commissions', value: formatPrice(stats.totalCommissions), growth: 20, icon: <Percent size={20} />, bg: '#FEF3C7', color: '#D97706' },
@@ -109,7 +109,7 @@ export default function AdminDashboard() {
         {/* Top Products */}
         <div className="card card-padded">
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Top produits</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Top services & matériaux</h3>
             <button style={{ fontSize: 12, color: 'var(--primary)', fontWeight: 600 }}>Voir tout</button>
           </div>
           <table className="data-table" style={{ width: '100%' }}>
@@ -177,12 +177,12 @@ export default function AdminDashboard() {
         <div className="card card-padded" style={{ marginBottom: 28, background: '#F8FAFC', border: '1px solid #E2E8F0' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
             <h3 style={{ fontSize: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Tractor size={18} color="var(--primary)" /> Demandes d'inscription Producteurs
+              <Wrench size={18} color="var(--primary)" /> Demandes d&apos;inscription Artisans
               <span style={{ background: '#EF4444', color: '#fff', fontSize: 11, padding: '2px 8px', borderRadius: 10 }}>{artisanRequests.filter(r => r.status === 'en_attente').length} en attente</span>
             </h3>
           </div>
           <table className="data-table" style={{ width: '100%', background: '#fff', borderRadius: 8, overflow: 'hidden' }}>
-            <thead><tr><th>Demandeur</th><th>Exploitation</th><th>Région</th><th>Spécialités</th><th>Action</th></tr></thead>
+            <thead><tr><th>Demandeur</th><th>Entreprise</th><th>Région</th><th>Métiers</th><th>Action</th></tr></thead>
             <tbody>
               {artisanRequests.filter(r => r.status === 'en_attente').map(req => (
                 <tr key={req.id}>

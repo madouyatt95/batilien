@@ -34,7 +34,7 @@ export default function AdminProduitsPage() {
       </div>
       <div className="card">
         <table className="data-table">
-          <thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Producteur</th><th>Statut</th><th></th></tr></thead>
+          <thead><tr><th>Service/Matériel</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Artisan</th><th>Statut</th><th></th></tr></thead>
           <tbody>
             {productsList.map(p => (
               <tr key={p.id}>

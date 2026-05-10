@@ -222,8 +222,8 @@ export const buyerNavItems: NavItem[] = [
 
 export const producerNavItems: NavItem[] = [
   { href: '/artisan', label: 'Accueil', icon: <IconHomeOutline />, activeIcon: <IconHomeFilled /> },
-  { href: '/artisan/produits', label: 'Produits', icon: <IconCropOutline />, activeIcon: <IconCropFilled /> },
-  { href: '/artisan/commandes', label: 'Commandes', icon: <IconBoxOutline />, activeIcon: <IconBoxFilled />, badge: 2 },
+  { href: '/artisan/produits', label: 'Services', icon: <IconCropOutline />, activeIcon: <IconCropFilled /> },
+  { href: '/artisan/commandes', label: 'Chantiers', icon: <IconBoxOutline />, activeIcon: <IconBoxFilled />, badge: 2 },
   { href: '/artisan/statistiques', label: 'Stats', icon: <IconChartOutline />, activeIcon: <IconChartFilled /> },
   { href: '/artisan/profil', label: 'Profil', icon: <IconUserOutline />, activeIcon: <IconUserFilled /> },
 ];

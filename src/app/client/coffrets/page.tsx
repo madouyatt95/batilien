@@ -20,28 +20,28 @@ type Coffret = {
 
 const coffrets: Coffret[] = [
   {
-    id: 'c1', name: 'Coffret Terroir Sénégalais', description: 'Le meilleur du terroir local : mangues, miel, noix de cajou et riz étuvé. Idéal pour les cadeaux clients.',
-    occasion: 'Cadeaux clients', products: [{ name: 'Mangues Kent', quantity: '2 Kg' }, { name: 'Miel Local', quantity: '500g' }, { name: 'Noix de Cajou', quantity: '500g' }, { name: 'Riz Étuvé', quantity: '2 Kg' }],
-    price: 12500, originalPrice: 15600, image: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=400&auto=format&fit=crop', rating: 4.8, orderCount: 87
+    id: 'c1', name: 'Rénovation Salle de Bain Complète', description: 'Forfait clé en main pour rénover votre salle de bain. Démolition, plomberie, carrelage et pose des sanitaires.',
+    occasion: 'Rénovation', products: [{ name: 'Démolition & Évacuation', quantity: 'Forfait' }, { name: 'Installation Plomberie', quantity: 'Forfait' }, { name: 'Pose Carrelage', quantity: '15m²' }, { name: 'Pose Sanitaires', quantity: 'Forfait' }],
+    price: 450000, originalPrice: 500000, image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&auto=format&fit=crop', rating: 4.8, orderCount: 42
   },
   {
-    id: 'c2', name: 'Coffret Bien-Être Naturel', description: 'Beurre de karité, miel de Casamance et infusions locales. Parfait pour les séminaires et événements.',
-    occasion: 'Séminaires', products: [{ name: 'Beurre de Karité', quantity: '250g' }, { name: 'Miel de Casamance', quantity: '350g' }, { name: 'Tisane Kinkeliba', quantity: '100g' }, { name: 'Bissap Séché', quantity: '200g' }],
-    price: 8900, originalPrice: 11200, image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&auto=format&fit=crop', rating: 4.9, orderCount: 54
+    id: 'c2', name: 'Peinture Appartement (T3)', description: "Lessivage, sous-couche et 2 couches de peinture de finition (Blanc Satin). Jusqu'à 70m² au sol.",
+    occasion: 'Aménagement', products: [{ name: 'Préparation Murs', quantity: 'Forfait' }, { name: 'Sous-couche', quantity: 'Forfait' }, { name: 'Peinture Finition', quantity: '2 Couches' }],
+    price: 250000, originalPrice: 300000, image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&auto=format&fit=crop', rating: 4.9, orderCount: 84
   },
   {
-    id: 'c3', name: 'Coffret Gourmet Premium', description: 'Sélection premium de produits d\'exception : poulet fermier, épices rares et fruits de saison.',
-    occasion: 'Événements', products: [{ name: 'Poulet Fermier', quantity: '1 pièce' }, { name: 'Gingembre Frais', quantity: '500g' }, { name: 'Bananes Plantain', quantity: '2 Kg' }, { name: 'Arachides', quantity: '1 Kg' }, { name: 'Oignons Rosés', quantity: '2 Kg' }],
-    price: 18500, originalPrice: 22800, image: 'https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=400&auto=format&fit=crop', rating: 4.7, orderCount: 32
+    id: 'c3', name: 'Dépannage Plomberie Urgence', description: "Intervention d'urgence : recherche de fuite, réparation canalisation ou débouchage. Déplacement inclus.",
+    occasion: 'Dépannage', products: [{ name: 'Déplacement Rapide', quantity: '1' }, { name: 'Recherche de fuite', quantity: '1' }, { name: 'Réparation', quantity: 'Forfait' }],
+    price: 15000, originalPrice: 20000, image: 'https://images.unsplash.com/photo-1607472586893-edb57cbceb42?w=400&auto=format&fit=crop', rating: 4.7, orderCount: 156
   },
   {
-    id: 'c4', name: 'Coffret Découverte', description: 'L\'essentiel des produits locaux pour une première découverte. Compact et abordable.',
-    occasion: 'Cadeaux clients', products: [{ name: 'Mangues Kent', quantity: '1 Kg' }, { name: 'Noix de Cajou', quantity: '250g' }, { name: 'Miel Local', quantity: '250g' }],
-    price: 5900, originalPrice: 7400, image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&auto=format&fit=crop', rating: 4.6, orderCount: 124
+    id: 'c4', name: 'Gros Œuvre - Dalle Béton', description: "Coulage de dalle béton armé pour terrasse ou garage. Main d'œuvre et matériaux inclus (jusqu'à 20m²).",
+    occasion: 'Gros Œuvre', products: [{ name: 'Coffrage', quantity: 'Forfait' }, { name: 'Ferraillage', quantity: 'Treillis' }, { name: 'Béton B25', quantity: 'Toupie' }],
+    price: 650000, originalPrice: 700000, image: 'https://images.unsplash.com/photo-1504307651254-35680f356f58?w=400&auto=format&fit=crop', rating: 4.6, orderCount: 12
   },
 ];
 
-const occasions = ['Tous', 'Cadeaux clients', 'Séminaires', 'Événements'];
+const occasions = ['Tous', 'Rénovation', 'Aménagement', 'Dépannage', 'Gros Œuvre'];
 
 export default function CoffretsPage() {
   const router = useRouter();
@@ -57,7 +57,7 @@ export default function CoffretsPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
       <div className="page-header">
         <button onClick={() => router.back()}><ChevronLeft size={24} /></button>
-        <h1>Coffrets Cadeaux</h1>
+        <h1>Forfaits Travaux</h1>
         <Gift size={22} color="var(--primary)" />
       </div>
 
@@ -65,8 +65,8 @@ export default function CoffretsPage() {
       <div style={{ margin: '0 20px 20px', padding: 20, borderRadius: 16, background: 'linear-gradient(135deg, var(--primary), #166534)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', right: -20, top: -20, width: 100, height: 100, borderRadius: '50%', background: 'rgba(255,255,255,0.1)' }} />
         <Gift size={28} style={{ marginBottom: 8 }} />
-        <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 6 }}>Offrez le meilleur du terroir</h2>
-        <p style={{ fontSize: 13, opacity: 0.85, lineHeight: 1.5 }}>Coffrets composés de produits locaux frais. Personnalisables pour vos événements d'entreprise.</p>
+        <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 6 }}>Prestations clés en main</h2>
+        <p style={{ fontSize: 13, opacity: 0.85, lineHeight: 1.5 }}>Des forfaits complets pour vos travaux, avec artisans qualifiés et matériaux inclus.</p>
       </div>
 
       {/* Filters */}
@@ -114,7 +114,7 @@ export default function CoffretsPage() {
 
             <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20, lineHeight: 1.5 }}>{selectedCoffret.description}</p>
 
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 10 }}>📦 Contenu du coffret</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 10 }}>📦 Inclus dans le forfait</h3>
             <div className="card" style={{ padding: 14, marginBottom: 20 }}>
               {selectedCoffret.products.map((p, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: i < selectedCoffret.products.length - 1 ? '1px solid var(--border)' : 'none' }}>
@@ -140,8 +140,8 @@ export default function CoffretsPage() {
               </div>
             </div>
 
-            <button onClick={() => { setSelectedCoffret(null); showToast(`🎁 ${quantity} coffret(s) "${selectedCoffret.name}" ajouté(s) au panier !`); }} className="btn btn-primary btn-block btn-lg" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-              <ShoppingCart size={20} /> Commander {quantity > 1 ? `${quantity} coffrets` : 'ce coffret'}
+            <button onClick={() => { setSelectedCoffret(null); showToast(`🎁 Demande de devis pour "${selectedCoffret.name}" envoyée !`); }} className="btn btn-primary btn-block btn-lg" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              <ShoppingCart size={20} /> Demander un devis estimatif
             </button>
           </div>
         </div>

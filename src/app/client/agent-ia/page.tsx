@@ -17,9 +17,9 @@ interface Mission {
 }
 
 const mockMissions: Mission[] = [
-  { id: 'm1', product: 'Tomates fraîches', quantity: '100 Kg', budget: '600F/Kg', frequency: 'Hebdomadaire', status: 'searching', createdAt: '2024-05-08', matches: 3 },
-  { id: 'm2', product: 'Mil Souna', quantity: '5 Tonnes', budget: '280F/Kg', frequency: 'Ponctuel', status: 'negotiating', createdAt: '2024-05-07', matches: 1 },
-  { id: 'm3', product: 'Oignons roses', quantity: '500 Kg', budget: '400F/Kg', frequency: 'Mensuel', status: 'completed', createdAt: '2024-05-01', matches: 5 },
+  { id: 'm1', product: 'Carrelage Grès 60x60', quantity: '150 m²', budget: '6000F/m²', frequency: 'Ponctuel', status: 'searching', createdAt: '2024-05-08', matches: 3 },
+  { id: 'm2', product: 'Location Mini-pelle 1.5t', quantity: '5 Jours', budget: '80000F/J', frequency: 'Ponctuel', status: 'negotiating', createdAt: '2024-05-07', matches: 1 },
+  { id: 'm3', product: 'Ciment CEM II 50kg', quantity: '500 Sacs', budget: '4400F/Sac', frequency: 'Mensuel', status: 'completed', createdAt: '2024-05-01', matches: 5 },
 ];
 
 export default function AgentIAPage() {
@@ -98,7 +98,7 @@ export default function AgentIAPage() {
             </h1>
           </div>
         </div>
-        <p style={{ fontSize: 14, color: '#94A3B8' }}>Déléguez votre sourcing B2B à notre intelligence artificielle. L'agent cherche, négocie et sécurise pour vous, 24h/24.</p>
+        <p style={{ fontSize: 14, color: '#94A3B8' }}>Déléguez votre sourcing BTP à notre intelligence artificielle. L'agent cherche, négocie et sécurise vos matériaux et artisans pour vous, 24h/24.</p>
       </div>
 
       <div style={{ padding: '0 20px' }}>
@@ -108,16 +108,16 @@ export default function AgentIAPage() {
             <form onSubmit={handleDeploy}>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ display: 'block', fontSize: 13, color: '#94A3B8', marginBottom: 6 }}>Que cherchez-vous ?</label>
-                <input required value={newMission.product} onChange={e => setNewMission({...newMission, product: e.target.value})} placeholder="Ex: Oignons Galmi, Mangues..." style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
+                <input required value={newMission.product} onChange={e => setNewMission({...newMission, product: e.target.value})} placeholder="Ex: Ciment, Carrelage, Artisan Plombier, Mini-pelle..." style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
               </div>
               <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
                 <div style={{ flex: 1 }}>
                   <label style={{ display: 'block', fontSize: 13, color: '#94A3B8', marginBottom: 6 }}>Quantité</label>
-                  <input required value={newMission.quantity} onChange={e => setNewMission({...newMission, quantity: e.target.value})} placeholder="Ex: 500 Kg" style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
+                  <input required value={newMission.quantity} onChange={e => setNewMission({...newMission, quantity: e.target.value})} placeholder="Ex: 500 Sacs" style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <label style={{ display: 'block', fontSize: 13, color: '#94A3B8', marginBottom: 6 }}>Budget Max</label>
-                  <input required value={newMission.budget} onChange={e => setNewMission({...newMission, budget: e.target.value})} placeholder="Ex: 400F/Kg" style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
+                  <input required value={newMission.budget} onChange={e => setNewMission({...newMission, budget: e.target.value})} placeholder="Ex: 4500F/Sac" style={{ width: '100%', padding: '12px', background: '#0F172A', border: '1px solid #475569', borderRadius: 8, color: '#fff', fontSize: 14, outline: 'none' }} />
                 </div>
               </div>
               <div style={{ marginBottom: 24 }}>

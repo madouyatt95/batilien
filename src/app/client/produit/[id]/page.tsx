@@ -31,11 +31,11 @@ export default function ProductDetailPage() {
 
   let negotiationThreshold = 10;
   if (product) {
-    if (product.category === 'AgriShare (Location)') negotiationThreshold = 3;
-    else if (product.category === 'Céréales & Grains' || product.category === 'Tubercules & Racines') negotiationThreshold = 100;
-    else if (product.category === 'Fruits & Légumes') negotiationThreshold = 50;
-    else if (product.category === 'Bétail Bovin') negotiationThreshold = 2;
-    else if (product.category === 'Volaille') negotiationThreshold = 20;
+    if (product.category === 'Location Matériel') negotiationThreshold = 3;
+    else if (product.category === 'Matériaux' || product.category === 'Gros Oeuvre') negotiationThreshold = 100;
+    else if (product.category === 'Prestations') negotiationThreshold = 50;
+    else if (product.category === 'Engins') negotiationThreshold = 2;
+    else if (product.category === 'Outillage') negotiationThreshold = 20;
     else if (product.unit === 'Kg') negotiationThreshold = 50;
   }
   const canNegotiate = product ? quantity >= negotiationThreshold : false;
@@ -106,7 +106,7 @@ export default function ProductDetailPage() {
             {product.isPreorder ? 'Pré-commande B2B' : product.isAvailable ? '✓ Disponible' : '✗ Indisponible'}
           </span>
           {product.isPreorder && product.availabilityDate ? (
-            <span className="badge" style={{ background: '#FFFBEB', color: '#D97706' }}>Récolte: {new Date(product.availabilityDate).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'})}</span>
+            <span className="badge" style={{ background: '#FFFBEB', color: '#D97706' }}>Dispo: {new Date(product.availabilityDate).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'})}</span>
           ) : (
             <span className="badge" style={{ background: '#EAF7EF', color: '#0B6B32' }}>Stock: {product.stock} {product.unit}</span>
           )}
@@ -148,7 +148,7 @@ export default function ProductDetailPage() {
         {/* Producer card */}
         <div style={{ marginBottom: 20, borderRadius: 16, overflow: 'hidden', border: '1px solid var(--border)', background: 'var(--surface)' }}>
           <div style={{ background: 'linear-gradient(135deg, #0B6B32 0%, #16A34A 100%)', padding: '16px 16px 40px', position: 'relative' }}>
-            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.8)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1 }}>Producteur Certifié</p>
+            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.8)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1 }}>Artisan Certifié</p>
           </div>
           <div style={{ padding: '0 16px 16px', marginTop: -28 }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginBottom: 12 }}>
@@ -189,10 +189,10 @@ export default function ProductDetailPage() {
         {/* Impact Carbone & Eco-Badges */}
         <div style={{ marginBottom: 24, padding: 20, borderRadius: 16, background: 'linear-gradient(to right, #F0FDF4, #DCFCE7)', border: '1px solid #BBF7D0' }}>
           <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 12, color: '#166534', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Leaf size={18} /> Bilan Carbone & Eco-Score
+            <ShieldCheck size={18} /> Certifications & Garanties
           </h3>
           <p style={{ fontSize: 12, color: '#15803D', marginBottom: 16, lineHeight: 1.5 }}>
-            En achetant ce produit localement, vous évitez <strong>1.4 kg de CO₂</strong> par rapport à un produit importé.
+            Cet artisan est certifié et dispose d&apos;une <strong>garantie décennale</strong> active.
           </p>
           
           <div style={{ position: 'relative', height: 8, background: '#86EFAC', borderRadius: 4, marginBottom: 8 }}>
@@ -202,19 +202,19 @@ export default function ProductDetailPage() {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#166534', fontWeight: 600, marginBottom: 16 }}>
-            <span>Très faible impact (A)</span>
-            <span>Fort impact (E)</span>
+            <span>Très fiable (A)</span>
+            <span>Non vérifié (E)</span>
           </div>
 
           <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#fff', padding: '6px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, color: '#166534', flexShrink: 0, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-              🌱 100% Bio
+              🛡️ Garantie Décennale
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#fff', padding: '6px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, color: '#166534', flexShrink: 0, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-              🤝 Commerce Équitable
+              ✅ Normes DTU
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#fff', padding: '6px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, color: '#166534', flexShrink: 0, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-              💧 Irrigation Goutte-à-Goutte
+              📋 Assurance RC Pro
             </span>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function ProductDetailPage() {
           {[
             { name: 'Fatou N.', date: 'Il y a 3 jours', stars: 5, comment: 'Excellent produit, très frais et bien emballé. Livraison rapide !' },
             { name: 'Ibrahima D.', date: 'Il y a 1 semaine', stars: 4, comment: 'Bonne qualité, conforme à la description. Je recommande.' },
-            { name: 'Mariama S.', date: 'Il y a 2 semaines', stars: 5, comment: 'Produit de qualité supérieure. Le producteur est très réactif.' },
+            { name: 'Mariama S.', date: 'Il y a 2 semaines', stars: 5, comment: 'Service de qualité supérieure. L\'artisan est très réactif.' },
           ].map((review, i) => (
             <div key={i} style={{ padding: 14, background: 'var(--surface)', borderRadius: 12, marginBottom: 10, border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>

@@ -8,50 +8,50 @@ import { formatPrice } from '@/lib/utils';
 interface Member {
   id: string;
   name: string;
-  village: string;
-  farmSize: number;
+  zone: string;
+  specialite: string;
   contribution: number;
 }
 
 export default function CooperativePage() {
   const router = useRouter();
   const [members, setMembers] = useState<Member[]>([
-    { id: '1', name: 'Mamadou Diallo', village: 'Fass', farmSize: 1.5, contribution: 450 },
-    { id: '2', name: 'Aïssatou Sow', village: 'Mbour', farmSize: 0.8, contribution: 200 },
-    { id: '3', name: 'Oumar Fall', village: 'Fass', farmSize: 2.2, contribution: 850 },
+    { id: '1', name: 'Mamadou Diallo', zone: 'Dakar', specialite: 'Plombier', contribution: 12 },
+    { id: '2', name: 'Aïssatou Sow', zone: 'Thiès', specialite: 'Électricien', contribution: 8 },
+    { id: '3', name: 'Oumar Fall', zone: 'Dakar', specialite: 'Maçon', contribution: 15 },
   ]);
 
   const [showMemberModal, setShowMemberModal] = useState(false);
   const [editingMember, setEditingMember] = useState<Member | null>(null);
-  const [memberForm, setMemberForm] = useState({ name: '', village: '', farmSize: '', contribution: '' });
+  const [memberForm, setMemberForm] = useState({ name: '', zone: '', specialite: '', contribution: '' });
   const [toast, setToast] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000); };
 
   const totalContribution = members.reduce((sum, m) => sum + m.contribution, 0);
-  const totalRevenue = totalContribution * 500;
+  const totalRevenue = totalContribution * 250000;
 
   const openAddModal = () => {
     setEditingMember(null);
-    setMemberForm({ name: '', village: '', farmSize: '', contribution: '' });
+    setMemberForm({ name: '', zone: '', specialite: '', contribution: '' });
     setShowMemberModal(true);
   };
 
   const openEditModal = (member: Member) => {
     setEditingMember(member);
-    setMemberForm({ name: member.name, village: member.village, farmSize: member.farmSize.toString(), contribution: member.contribution.toString() });
+    setMemberForm({ name: member.name, zone: member.zone, specialite: member.specialite, contribution: member.contribution.toString() });
     setShowMemberModal(true);
   };
 
   const handleSaveMember = (e: React.FormEvent) => {
     e.preventDefault();
-    const data = { name: memberForm.name, village: memberForm.village, farmSize: parseFloat(memberForm.farmSize), contribution: parseInt(memberForm.contribution) };
+    const data = { name: memberForm.name, zone: memberForm.zone, specialite: memberForm.specialite, contribution: parseInt(memberForm.contribution) };
     if (editingMember) {
       setMembers(prev => prev.map(m => m.id === editingMember.id ? { ...m, ...data } : m));
       showToast(`✅ ${data.name} a été mis à jour`);
     } else {
       setMembers(prev => [...prev, { id: Date.now().toString(), ...data }]);
-      showToast(`✅ ${data.name} a été ajouté au GIE`);
+      showToast(`✅ ${data.name} a été ajouté au groupement`);
     }
     setShowMemberModal(false);
   };
@@ -60,14 +60,14 @@ export default function CooperativePage() {
     const member = members.find(m => m.id === id);
     setMembers(prev => prev.filter(m => m.id !== id));
     setConfirmDelete(null);
-    showToast(`${member?.name} a été retiré du GIE`);
+    showToast(`${member?.name} a été retiré du groupement`);
   };
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
       <div className="page-header">
         <button className="page-header-back" onClick={() => router.back()}><ChevronLeft size={24} /></button>
-        <h1>Ma Coopérative (GIE)</h1>
+        <h1>Mon Groupement BTP</h1>
         <button onClick={openAddModal} style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 13, display: 'flex', alignItems: 'center', gap: 4 }}>
           <Plus size={16} /> Ajouter
         </button>
@@ -79,14 +79,14 @@ export default function CooperativePage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
             <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Users size={24} color="#fff" /></div>
             <div>
-              <p style={{ fontSize: 18, fontWeight: 800 }}>GIE Bokk Jom</p>
+              <p style={{ fontSize: 18, fontWeight: 800 }}>Groupement Bokk Jom BTP</p>
               <p style={{ fontSize: 13, opacity: 0.9 }}>{members.length} membres actifs</p>
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: 16 }}>
             <div>
-              <p style={{ fontSize: 12, opacity: 0.8, marginBottom: 4 }}>Volume Groupé</p>
-              <p style={{ fontSize: 20, fontWeight: 800 }}>{totalContribution} Kg</p>
+              <p style={{ fontSize: 12, opacity: 0.8, marginBottom: 4 }}>Chantiers réalisés</p>
+              <p style={{ fontSize: 20, fontWeight: 800 }}>{totalContribution}</p>
             </div>
             <div>
               <p style={{ fontSize: 12, opacity: 0.8, marginBottom: 4 }}>Revenus Estimés</p>
@@ -102,7 +102,7 @@ export default function CooperativePage() {
             <h2 style={{ fontSize: 16, fontWeight: 700 }}>Répartition automatique PayDunya</h2>
           </div>
           <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 16, lineHeight: 1.5 }}>
-            Lors d&apos;une vente groupée, PayDunya redistribue automatiquement les fonds sur le compte Wave/Orange Money de chaque membre selon sa contribution.
+            Lors d&apos;un chantier en commun, PayDunya redistribue automatiquement les fonds sur le compte Wave/Orange Money de chaque membre selon sa part de travail.
           </p>
           <div style={{ background: '#F3F4F6', borderRadius: 12, padding: 12, display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
             <ShieldCheck size={16} color="#059669" /> Répartition sécurisée et transparente
@@ -111,7 +111,7 @@ export default function CooperativePage() {
 
         {/* Liste des membres */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700 }}>Membres du GIE</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700 }}>Membres du groupement</h2>
           <span style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'var(--surface)', padding: '4px 8px', borderRadius: 12 }}>Total : {members.length}</span>
         </div>
 
@@ -124,14 +124,14 @@ export default function CooperativePage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                   <div>
                     <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 2 }}>{member.name}</h3>
-                    <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>📍 {member.village} • {member.farmSize} ha</p>
+                    <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>📍 {member.zone} • {member.specialite}</p>
                   </div>
                   <span style={{ background: '#EFF6FF', color: '#3B82F6', padding: '4px 8px', borderRadius: 6, fontSize: 12, fontWeight: 700 }}>{percentage}%</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border)', paddingTop: 12 }}>
                   <div>
                     <p style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 2 }}>Apport</p>
-                    <p style={{ fontSize: 14, fontWeight: 600 }}>{member.contribution} Kg</p>
+                    <p style={{ fontSize: 14, fontWeight: 600 }}>{member.contribution} chantiers</p>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <p style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 2 }}>Part des revenus</p>
@@ -166,20 +166,20 @@ export default function CooperativePage() {
                 <input required value={memberForm.name} onChange={e => setMemberForm({...memberForm, name: e.target.value})} placeholder="Ex: Moussa Diallo" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
               </div>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Village</label>
-                <input required value={memberForm.village} onChange={e => setMemberForm({...memberForm, village: e.target.value})} placeholder="Ex: Fass" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
+                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Zone d&apos;intervention</label>
+                <input required value={memberForm.zone} onChange={e => setMemberForm({...memberForm, zone: e.target.value})} placeholder="Ex: Dakar" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Superficie (ha)</label>
-                  <input required type="number" step="0.1" value={memberForm.farmSize} onChange={e => setMemberForm({...memberForm, farmSize: e.target.value})} style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
+                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Spécialité</label>
+                  <input required value={memberForm.specialite} onChange={e => setMemberForm({...memberForm, specialite: e.target.value})} placeholder="Ex: Plombier" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Contribution (Kg)</label>
+                  <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Chantiers réalisés</label>
                   <input required type="number" value={memberForm.contribution} onChange={e => setMemberForm({...memberForm, contribution: e.target.value})} style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
                 </div>
               </div>
-              <button type="submit" className="btn btn-primary btn-block btn-lg">{editingMember ? 'Enregistrer' : 'Ajouter au GIE'}</button>
+              <button type="submit" className="btn btn-primary btn-block btn-lg">{editingMember ? 'Enregistrer' : 'Ajouter au groupement'}</button>
             </form>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function CooperativePage() {
           <div style={{ background: 'var(--surface)', borderRadius: 20, padding: 24, maxWidth: 340, width: '100%', textAlign: 'center' }} onClick={e => e.stopPropagation()}>
             <p style={{ fontSize: 32, marginBottom: 12 }}>⚠️</p>
             <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Confirmer le retrait</h3>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Voulez-vous vraiment retirer {members.find(m => m.id === confirmDelete)?.name} du GIE ?</p>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Voulez-vous vraiment retirer {members.find(m => m.id === confirmDelete)?.name} du groupement ?</p>
             <div style={{ display: 'flex', gap: 12 }}>
               <button onClick={() => setConfirmDelete(null)} className="btn btn-outline" style={{ flex: 1 }}>Annuler</button>
               <button onClick={() => handleDelete(confirmDelete)} style={{ flex: 1, padding: 12, borderRadius: 12, background: '#EF4444', color: '#fff', fontWeight: 700, border: 'none' }}>Retirer</button>

@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setFavorites(buyerProUser.favorites);
       return true;
     }
-    if (email === demoAccounts.producteur.email) {
+    if (email === demoAccounts.artisan.email) {
       setUser(producerUser);
       return true;
     }

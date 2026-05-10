@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronRight, ChevronLeft, Tractor, ShoppingCart, User, MapPin, CheckCircle, Leaf, Navigation } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Wrench, ShoppingCart, User, MapPin, CheckCircle, Building2, Navigation, HardHat } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useGalsenRegions } from '@/hooks/useGalsenAPI';
 import { getCurrentLocation } from '@/lib/utils';
@@ -98,9 +98,9 @@ export default function RegisterPage() {
         }}>
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, borderRadius: 20, background: 'var(--primary-light)', color: 'var(--primary)', marginBottom: 16 }}>
-              <Leaf size={32} />
+              <Building2 size={32} />
             </div>
-            <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>Bienvenue sur batilien</h1>
+            <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>Bienvenue sur BâtiLien</h1>
             <p style={{ color: 'var(--text-secondary)' }}>Comment souhaitez-vous utiliser la plateforme ?</p>
           </div>
 
@@ -110,11 +110,11 @@ export default function RegisterPage() {
               style={{ padding: 24, borderRadius: 20, background: 'var(--surface)', border: role === 'artisan' ? '2px solid var(--primary)' : '2px solid var(--border)', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 16, transition: 'all 0.2s', boxShadow: role === 'artisan' ? '0 8px 16px rgba(11, 107, 50, 0.1)' : 'none' }}
             >
               <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Tractor size={24} />
+                <Wrench size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Je suis Producteur</h3>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Je veux vendre mes récoltes et répondre aux appels d'offres.</p>
+                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Je suis Artisan / Prestataire BTP</h3>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Je propose mes services, matériaux et réponds aux appels d&apos;offres.</p>
               </div>
             </button>
 
@@ -126,8 +126,8 @@ export default function RegisterPage() {
                 <ShoppingCart size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Acheteur B2B (Pro)</h3>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Grossiste, hôtel, restaurant. Je lance des appels d'offres.</p>
+                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Entreprise BTP</h3>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Entreprise de construction, promoteur immobilier. Je lance des appels d&apos;offres.</p>
               </div>
             </button>
 
@@ -139,8 +139,8 @@ export default function RegisterPage() {
                 <User size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Acheteur Classique</h3>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Particulier. Je cherche des produits frais, locaux et de qualité.</p>
+                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Particulier</h3>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Je cherche des artisans qualifiés et des prestations BTP de confiance.</p>
               </div>
             </button>
           </div>
@@ -229,7 +229,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Step 3 (Acheteur: Finalisation, Producteur: Spécialités) */}
+        {/* Step 3 (Client: Finalisation, Artisan: Métiers) */}
         <div style={{ 
           position: 'absolute', width: '100%', padding: 24,
           transform: step === 3 ? 'translateX(0)' : step < 3 ? 'translateX(120%)' : 'translateX(-120%)',
@@ -239,11 +239,11 @@ export default function RegisterPage() {
         }}>
           {role === 'artisan' ? (
             <>
-              <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>Que cultivez-vous ?</h2>
+              <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>Quels sont vos métiers ?</h2>
               <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>Sélectionnez vos spécialités principales.</p>
               
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 32 }}>
-                {['Mangues', 'Oignons', 'Riz', 'Tomates', 'Mil', 'Arachide', 'Anacarde', 'Volaille', 'Miel'].map(spec => (
+                {['Plomberie', 'Électricité', 'Gros Œuvre', 'Menuiserie', 'Peinture', 'Carrelage', 'Toiture', 'Maçonnerie', 'Terrassement'].map(spec => (
                   <button key={spec} onClick={(e) => { e.currentTarget.classList.toggle('selected-pill'); }}
                     className="filter-pill" style={{ fontSize: 14, padding: '10px 16px' }}>
                     {spec}
@@ -265,7 +265,7 @@ export default function RegisterPage() {
               </div>
               <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 12 }}>Tout est prêt !</h2>
               <p style={{ color: 'var(--text-secondary)', marginBottom: 32, lineHeight: 1.6 }}>
-                Votre compte Acheteur a été configuré avec succès. Vous pouvez maintenant découvrir les meilleurs produits du Sénégal.
+                Votre compte a été configuré avec succès. Vous pouvez maintenant découvrir les meilleurs artisans et prestations BTP du Sénégal.
               </p>
               <button onClick={handleSubmit} disabled={isSubmitting} className="btn btn-primary btn-block btn-lg" style={{ background: 'var(--success)', borderColor: 'var(--success)' }}>
                 {isSubmitting ? 'Création...' : 'Commencer mes achats'}
@@ -274,7 +274,7 @@ export default function RegisterPage() {
           )}
         </div>
 
-        {/* Step 4 (Producteur: Justificatif) */}
+        {/* Step 4 (Artisan: Justificatif) */}
         {role === 'artisan' && (
           <div style={{ 
             position: 'absolute', width: '100%', padding: 24,
@@ -285,12 +285,12 @@ export default function RegisterPage() {
             overflowY: 'auto', maxHeight: '100%'
           }}>
             <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>Vérification</h2>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>Rejoignez notre réseau de producteurs vérifiés pour rassurer vos futurs acheteurs.</p>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>Rejoignez notre réseau d&apos;artisans vérifiés pour rassurer vos futurs clients.</p>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom de l'exploitation</label>
-                <input placeholder="ex: Ferme du Saloum" style={{ width: '100%', padding: '12px 16px', border: '1px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', background: 'var(--surface)' }} />
+                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom de l&apos;entreprise</label>
+                <input placeholder="ex: Diop BTP Dakar" style={{ width: '100%', padding: '12px 16px', border: '1px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', background: 'var(--surface)' }} />
               </div>
               
               <div>
@@ -302,7 +302,7 @@ export default function RegisterPage() {
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Photo de la Carte d'Identité (CNI)</label>
                 <div style={{ border: '2px dashed var(--primary)', borderRadius: 12, padding: 24, textAlign: 'center', background: 'var(--primary-light)', cursor: 'pointer' }}>
                   <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--surface)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px', border: '1px solid var(--primary)' }}>
-                    <Leaf size={20} />
+                    <Building2 size={20} />
                   </div>
                   <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--primary)', marginBottom: 2 }}>Scanner ou uploader</p>
                   <p style={{ fontSize: 11, color: 'var(--primary)', opacity: 0.8 }}>JPG ou PNG (Max 5Mo)</p>
@@ -316,7 +316,7 @@ export default function RegisterPage() {
           </div>
         )}
 
-        {/* Step 5 (Producteur: Finalisation) */}
+        {/* Step 5 (Artisan: Finalisation) */}
         {role === 'artisan' && (
           <div style={{ 
             position: 'absolute', width: '100%', padding: 24,
@@ -327,11 +327,11 @@ export default function RegisterPage() {
           }}>
             <div style={{ textAlign: 'center' }}>
               <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
-                <Tractor size={40} />
+                <HardHat size={40} />
               </div>
               <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 12 }}>Bienvenue {formData.name.split(' ')[0]} !</h2>
               <p style={{ color: 'var(--text-secondary)', marginBottom: 32, lineHeight: 1.6 }}>
-                Votre profil de producteur a été créé. Vos documents sont en cours de validation. Vous pouvez d'ores et déjà préparer votre catalogue.
+                Votre profil d&apos;artisan a été créé. Vos documents sont en cours de validation. Vous pouvez d&apos;ores et déjà préparer votre catalogue de services.
               </p>
               <button onClick={handleSubmit} disabled={isSubmitting} className="btn btn-primary btn-block btn-lg">
                 {isSubmitting ? 'Création...' : 'Accéder à mon tableau de bord'}

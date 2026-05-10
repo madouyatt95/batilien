@@ -9,20 +9,20 @@ import LocationAutocomplete from '@/components/ui/LocationAutocomplete';
 import LeafletMap from '@/components/ui/LeafletMap';
 
 const regions = [
-  { id: 'dakar', name: 'Dakar', lat: 14.6928, lng: -17.4467, producers: 12, products: 45, metiers: ['Maraîchage', 'Transformation'] },
-  { id: 'thies', name: 'Thiès', lat: 14.7928, lng: -16.9260, producers: 18, products: 62, metiers: ['Oignons', 'Tubercules'] },
-  { id: 'saint-louis', name: 'Saint-Louis', lat: 16.0333, lng: -16.5000, producers: 8, products: 30, metiers: ['Riz', 'Tomates', 'Chou'] },
-  { id: 'fatick', name: 'Fatick', lat: 14.3581, lng: -16.4056, producers: 10, products: 35, metiers: ['Riz', 'Céréales'] },
-  { id: 'kaolack', name: 'Kaolack', lat: 14.1667, lng: -16.0667, producers: 15, products: 50, metiers: ['Mil', 'Arachide'] },
-  { id: 'kolda', name: 'Kolda', lat: 12.8833, lng: -14.9500, producers: 22, products: 78, metiers: ['Mangues', 'Fruits', 'Lait'] },
-  { id: 'ziguinchor', name: 'Ziguinchor', lat: 12.5833, lng: -16.2667, producers: 14, products: 42, metiers: ['Miel', 'Volaille', 'Fruits'] },
-  { id: 'tambacounda', name: 'Tamba', lat: 13.7667, lng: -13.6667, producers: 6, products: 20, metiers: ['Bétail', 'Céréales'] },
-  { id: 'kedougou', name: 'Kédougou', lat: 12.5500, lng: -12.1833, producers: 4, products: 12, metiers: ['Fruits sauvages'] },
-  { id: 'matam', name: 'Matam', lat: 15.6500, lng: -13.2500, producers: 7, products: 25, metiers: ['Riz', 'Bétail'] },
-  { id: 'louga', name: 'Louga', lat: 15.6167, lng: -16.2167, producers: 9, products: 28, metiers: ['Arachide', 'Bétail'] },
-  { id: 'diourbel', name: 'Diourbel', lat: 14.6500, lng: -16.2333, producers: 11, products: 38, metiers: ['Arachide', 'Mil'] },
-  { id: 'kaffrine', name: 'Kaffrine', lat: 14.1167, lng: -15.5500, producers: 8, products: 22, metiers: ['Céréales', 'Coton'] },
-  { id: 'sedhiou', name: 'Sédhiou', lat: 12.7000, lng: -15.5500, producers: 5, products: 15, metiers: ['Anacarde', 'Fruits'] },
+  { id: 'dakar', name: 'Dakar', lat: 14.6928, lng: -17.4467, producers: 12, products: 45, metiers: ['Gros Œuvre', 'Plomberie', 'Location'] },
+  { id: 'thies', name: 'Thiès', lat: 14.7928, lng: -16.9260, producers: 18, products: 62, metiers: ['Maçonnerie', 'Électricité'] },
+  { id: 'saint-louis', name: 'Saint-Louis', lat: 16.0333, lng: -16.5000, producers: 8, products: 30, metiers: ['Peinture', 'Carrelage'] },
+  { id: 'fatick', name: 'Fatick', lat: 14.3581, lng: -16.4056, producers: 10, products: 35, metiers: ['Gros Œuvre', 'Toiture'] },
+  { id: 'kaolack', name: 'Kaolack', lat: 14.1667, lng: -16.0667, producers: 15, products: 50, metiers: ['Menuiserie Bois', 'Plomberie'] },
+  { id: 'kolda', name: 'Kolda', lat: 12.8833, lng: -14.9500, producers: 22, products: 78, metiers: ['Vente Matériaux', 'Location'] },
+  { id: 'ziguinchor', name: 'Ziguinchor', lat: 12.5833, lng: -16.2667, producers: 14, products: 42, metiers: ['Charpente', 'Menuiserie Aluminium'] },
+  { id: 'tambacounda', name: 'Tamba', lat: 13.7667, lng: -13.6667, producers: 6, products: 20, metiers: ['Gros Œuvre', 'Vente Matériaux'] },
+  { id: 'kedougou', name: 'Kédougou', lat: 12.5500, lng: -12.1833, producers: 4, products: 12, metiers: ['Terrassement'] },
+  { id: 'matam', name: 'Matam', lat: 15.6500, lng: -13.2500, producers: 7, products: 25, metiers: ['Gros Œuvre', 'Plomberie'] },
+  { id: 'louga', name: 'Louga', lat: 15.6167, lng: -16.2167, producers: 9, products: 28, metiers: ['Électricité', 'Vente Matériaux'] },
+  { id: 'diourbel', name: 'Diourbel', lat: 14.6500, lng: -16.2333, producers: 11, products: 38, metiers: ['Menuiserie Bois', 'Carrelage'] },
+  { id: 'kaffrine', name: 'Kaffrine', lat: 14.1167, lng: -15.5500, producers: 8, products: 22, metiers: ['Maçonnerie', 'Ferronnerie'] },
+  { id: 'sedhiou', name: 'Sédhiou', lat: 12.7000, lng: -15.5500, producers: 5, products: 15, metiers: ['Peinture', 'Décoration'] },
 ];
 
 
@@ -47,9 +47,9 @@ export default function CartePage() {
     }
     setRadarMode(true);
     setRadarDetections([]);
-    setTimeout(() => setRadarDetections([{ name: 'Amadou Ba', type: 'Producteur', distance: '2.3 km' }]), 1500);
-    setTimeout(() => setRadarDetections(prev => [...prev, { name: 'Ibrahima Transport', type: 'Transporteur', distance: '800 m' }]), 2800);
-    setTimeout(() => setRadarDetections(prev => [...prev, { name: 'Mariama Sow', type: 'Producteur', distance: '5.1 km' }]), 4000);
+    setTimeout(() => setRadarDetections([{ name: 'Amadou Ba', type: 'Artisan', distance: '2.3 km' }]), 1500);
+    setTimeout(() => setRadarDetections(prev => [...prev, { name: 'LocaBTP Transport', type: 'Loueur/Transport', distance: '800 m' }]), 2800);
+    setTimeout(() => setRadarDetections(prev => [...prev, { name: 'SénéBTP Construction', type: 'Chantier', distance: '5.1 km' }]), 4000);
   };
 
   const totalProducers = regions.reduce((s, r) => s + r.producers, 0);
@@ -74,7 +74,7 @@ export default function CartePage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
       <div className="page-header">
         <button onClick={() => router.back()}><ChevronLeft size={24} /></button>
-        <h1>Carte des producteurs</h1>
+        <h1>Carte des artisans & chantiers</h1>
         <div style={{ width: 24 }} />
       </div>
 
@@ -83,7 +83,7 @@ export default function CartePage() {
         <div style={{ display: 'flex', gap: 10 }}>
           <div className="card" style={{ flex: 1, padding: 14, textAlign: 'center' }}>
             <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--primary)' }}>{totalProducers}</p>
-            <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Producteurs</p>
+            <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Artisans/Loueurs</p>
           </div>
           <div className="card" style={{ flex: 1, padding: 14, textAlign: 'center' }}>
             <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>{regions.length}</p>
@@ -117,7 +117,7 @@ export default function CartePage() {
       <div style={{ padding: '8px 20px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: 8 }}>
           <button onClick={() => setView('carte')} className={`filter-pill ${view === 'carte' ? 'active' : ''}`}>🗺️ Carte</button>
-          <button onClick={() => setView('liste')} className={`filter-pill ${view === 'liste' ? 'active' : ''}`}>👨‍🌾 Producteurs</button>
+          <button onClick={() => setView('liste')} className={`filter-pill ${view === 'liste' ? 'active' : ''}`}>👷‍♂️ Artisans</button>
         </div>
         <button onClick={handleLocateMe} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#EFF6FF', color: '#3B82F6', border: '1px solid #BFDBFE', padding: '6px 12px', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>
           <Navigation size={14} /> Me géolocaliser
@@ -149,7 +149,7 @@ export default function CartePage() {
                 {radarDetections.map((d, i) => (
                   <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.05)', padding: '10px 12px', borderRadius: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 16 }}>{d.type === 'Producteur' ? '👨‍🌾' : '🚛'}</span>
+                      <span style={{ fontSize: 16 }}>{d.type === 'Artisan' ? '👷‍♂️' : d.type === 'Chantier' ? '🏗️' : '🚛'}</span>
                       <div>
                         <p style={{ color: '#F8FAFC', fontSize: 13, fontWeight: 600 }}>{d.name}</p>
                         <p style={{ color: '#64748B', fontSize: 11 }}>{d.type}</p>
@@ -197,7 +197,7 @@ export default function CartePage() {
                     <MapPin size={11} style={{ display: 'inline' }} /> {selectedProducer.city}, {selectedProducer.region}
                   </p>
                   <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>
-                    🌾 {selectedProducer.companyName} · {selectedProducer.experience}
+                    🏗️ {selectedProducer.companyName} · {selectedProducer.experience}
                   </p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 8 }}>
                     <Star size={13} color="#FBBF24" fill="#FBBF24" />
@@ -232,11 +232,11 @@ export default function CartePage() {
               <div style={{ display: 'flex', gap: 16, marginBottom: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Users size={14} color="var(--primary)" />
-                  <span style={{ fontSize: 13 }}>{selected.producers} producteurs</span>
+                  <span style={{ fontSize: 13 }}>{selected.producers} artisans</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <MapPin size={14} color="var(--accent)" />
-                  <span style={{ fontSize: 13 }}>{selected.products} produits</span>
+                  <span style={{ fontSize: 13 }}>{selected.products} services/matériels</span>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 14 }}>
@@ -247,7 +247,7 @@ export default function CartePage() {
               {/* Registered producers in this region */}
               {getProducersForRegion(selected.name).length > 0 && (
                 <div style={{ marginBottom: 14 }}>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 }}>Producteurs inscrits :</p>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 }}>Artisans/Loueurs inscrits :</p>
                   {getProducersForRegion(selected.name).map(p => (
                     <button key={p.id} onClick={() => setSelectedProducer(p)}
                       style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', width: '100%', borderBottom: '1px solid var(--border)' }}>
@@ -266,7 +266,7 @@ export default function CartePage() {
                 </div>
               )}
               <button className="btn btn-primary btn-sm btn-block" onClick={() => router.push('/client/recherche')}>
-                Voir les produits de {selected.name}
+                Voir les artisans de {selected.name}
               </button>
             </div>
           )}
@@ -276,7 +276,7 @@ export default function CartePage() {
       {/* LIST VIEW — All producers */}
       {view === 'liste' && (
         <div style={{ padding: '0 20px' }}>
-          <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>{allProducers.length} producteurs inscrits sur batilien</p>
+          <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>{allProducers.length} artisans/loueurs inscrits sur BâtiLien</p>
           {allProducers.map(p => (
             <div key={p.id} className="card" style={{ display: 'flex', gap: 14, padding: 14, marginBottom: 10, cursor: 'pointer' }}
               onClick={() => router.push(`/client/artisan/${p.id}`)}>
@@ -314,7 +314,7 @@ export default function CartePage() {
               </div>
               <div style={{ flex: 1 }}>
                 <p style={{ fontWeight: 600, fontSize: 14 }}>{r.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{r.producers} producteurs · {r.metiers.slice(0, 2).join(', ')}</p>
+                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{r.producers} artisans · {r.metiers.slice(0, 2).join(', ')}</p>
               </div>
               <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--primary)' }}>{r.products}</span>
             </button>

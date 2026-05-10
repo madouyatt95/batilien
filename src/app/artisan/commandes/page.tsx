@@ -7,7 +7,7 @@ import { formatPrice, getStatusLabel, getStatusColor, getStatusBgColor, formatRe
 import { useState } from 'react';
 import { Order } from '@/types';
 
-export default function ProducteurCommandesPage() {
+export default function ArtisanCommandesPage() {
   const router = useRouter();
   const [tab, setTab] = useState('toutes');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -16,17 +16,17 @@ export default function ProducteurCommandesPage() {
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000); };
 
   const tabs = [
-    { id: 'toutes', label: `Toutes (${localOrders.length})` },
-    { id: 'en_attente', label: `En attente (${localOrders.filter(o => o.status === 'en_attente').length})` },
-    { id: 'confirmee', label: `Confirmées (${localOrders.filter(o => o.status === 'confirmee').length})` },
-    { id: 'livree', label: 'Livrées' },
+    { id: 'toutes', label: `Tous (${localOrders.length})` },
+    { id: 'en_attente', label: `Devis demandés (${localOrders.filter(o => o.status === 'en_attente').length})` },
+    { id: 'confirmee', label: `Acceptés (${localOrders.filter(o => o.status === 'confirmee').length})` },
+    { id: 'livree', label: 'Clôturés' },
   ];
   const filtered = tab === 'toutes' ? localOrders : localOrders.filter(o => o.status === tab);
 
   const handleStatusChange = (orderId: string, newStatus: Order['status']) => {
     setLocalOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
     setSelectedOrder(prev => prev ? { ...prev, status: newStatus } : null);
-    const labels: Record<string, string> = { confirmee: '✅ Commande confirmée', en_preparation: '📦 Commande en préparation', expediee: '🚛 Commande expédiée', livree: '✅ Commande livrée' };
+    const labels: Record<string, string> = { confirmee: '✅ Devis accepté', en_preparation: '🚧 Chantier en cours', expediee: '✅ Travaux terminés', livree: '✅ Dossier clôturé' };
     showToast(labels[newStatus] || '✅ Statut mis à jour');
   };
 
@@ -34,7 +34,7 @@ export default function ProducteurCommandesPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
       <div className="page-header">
         <button onClick={() => router.back()}><ChevronLeft size={24} /></button>
-        <h1>Mes commandes</h1>
+        <h1>Mes Chantiers & Locations</h1>
         <div style={{ width: 24 }} />
       </div>
       <div className="filter-pills" style={{ padding: '12px 20px' }}>
@@ -96,7 +96,7 @@ export default function ProducteurCommandesPage() {
 
             {/* Statut */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 12, background: getStatusBgColor(selectedOrder.status), borderRadius: 12, marginBottom: 20 }}>
-              <span style={{ fontSize: 20 }}>{selectedOrder.status === 'livree' ? '✅' : selectedOrder.status === 'confirmee' ? '📦' : selectedOrder.status === 'en_preparation' ? '🔧' : '⏳'}</span>
+              <span style={{ fontSize: 20 }}>{selectedOrder.status === 'livree' ? '✅' : selectedOrder.status === 'confirmee' ? '📋' : selectedOrder.status === 'en_preparation' ? '🚧' : '⏳'}</span>
               <div>
                 <p style={{ fontWeight: 700, fontSize: 14, color: getStatusColor(selectedOrder.status) }}>{getStatusLabel(selectedOrder.status)}</p>
                 <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Dernière mise à jour : {formatRelativeTime(selectedOrder.updatedAt)}</p>
@@ -108,14 +108,14 @@ export default function ProducteurCommandesPage() {
               <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, color: 'var(--text-secondary)' }}>👤 Client</h3>
               <div className="card" style={{ padding: 14 }}>
                 <p style={{ fontWeight: 600, fontSize: 15, marginBottom: 4 }}>{selectedOrder.buyerName}</p>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>📍 {selectedOrder.deliveryAddress}</p>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>📍 Chantier: {selectedOrder.deliveryAddress}</p>
                 <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>💳 {selectedOrder.paymentMethod === 'wave' ? 'Wave' : selectedOrder.paymentMethod === 'orange_money' ? 'Orange Money' : 'Carte bancaire'}</p>
               </div>
             </div>
 
             {/* Produits commandés */}
             <div style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, color: 'var(--text-secondary)' }}>📦 Produits commandés</h3>
+              <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, color: 'var(--text-secondary)' }}>📦 Prestations & Matériels</h3>
               {selectedOrder.items.map(item => (
                 <div key={item.productId} className="card" style={{ display: 'flex', gap: 12, padding: 12, marginBottom: 8 }}>
                   <img src={item.productImage} alt={item.productName} style={{ width: 56, height: 56, borderRadius: 10, objectFit: 'cover' }} />
@@ -135,7 +135,7 @@ export default function ProducteurCommandesPage() {
                 <span style={{ fontSize: 13 }}>{formatPrice(selectedOrder.subtotal)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Frais de livraison</span>
+                <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Frais de déplacement</span>
                 <span style={{ fontSize: 13 }}>{selectedOrder.deliveryFee > 0 ? formatPrice(selectedOrder.deliveryFee) : 'Gratuit'}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 8, borderTop: '1px solid var(--border)' }}>
@@ -148,22 +148,22 @@ export default function ProducteurCommandesPage() {
             <div style={{ display: 'flex', gap: 10 }}>
               {selectedOrder.status === 'en_attente' && (
                 <button onClick={() => handleStatusChange(selectedOrder.id, 'confirmee')} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 14, borderRadius: 12, background: 'var(--primary)', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none' }}>
-                  <Check size={18} /> Confirmer
+                  <Check size={18} /> Accepter le devis
                 </button>
               )}
               {selectedOrder.status === 'confirmee' && (
                 <button onClick={() => handleStatusChange(selectedOrder.id, 'en_preparation')} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 14, borderRadius: 12, background: '#F59E0B', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none' }}>
-                  <Package size={18} /> Préparer
+                  <Package size={18} /> Démarrer chantier
                 </button>
               )}
               {selectedOrder.status === 'en_preparation' && (
                 <button onClick={() => handleStatusChange(selectedOrder.id, 'expediee')} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 14, borderRadius: 12, background: '#3B82F6', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none' }}>
-                  <Truck size={18} /> Expédier
+                  <Truck size={18} /> Terminer travaux
                 </button>
               )}
               {(selectedOrder.status === 'expediee') && (
                 <button onClick={() => handleStatusChange(selectedOrder.id, 'livree')} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 14, borderRadius: 12, background: '#22C55E', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none' }}>
-                  <Check size={18} /> Marquer livrée
+                  <Check size={18} /> Clôturer dossier
                 </button>
               )}
               <button onClick={() => setSelectedOrder(null)} style={{ flex: selectedOrder.status === 'livree' ? 1 : 0.5, padding: 14, borderRadius: 12, border: '1px solid var(--border)', fontWeight: 600, fontSize: 14, background: 'var(--surface)' }}>

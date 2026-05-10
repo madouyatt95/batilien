@@ -151,7 +151,7 @@ export default function CheckoutPage() {
                     <Truck size={20} color="var(--primary)" />
                     <div>
                       <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--primary)' }}>Livraison optimisée</p>
-                      <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Commande multi-producteurs détectée</p>
+                      <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Commande multi-artisans détectée</p>
                     </div>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
@@ -225,7 +225,7 @@ export default function CheckoutPage() {
                 Garantie Séquestre <span style={{ color: '#38BDF8' }}>PayDunya</span>
               </p>
               <p style={{ fontSize: 12, lineHeight: 1.4, opacity: 0.9 }}>
-                Votre argent est bloqué en toute sécurité. Il ne sera transféré au producteur <strong>qu'après confirmation de votre livraison</strong>.
+                Votre argent est bloqué en toute sécurité. Il ne sera transféré à l&apos;artisan <strong>qu&apos;après confirmation de votre réception</strong>.
               </p>
             </div>
           </div>

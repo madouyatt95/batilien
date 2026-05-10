@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -6,11 +6,11 @@ import { ChevronLeft, Package, Tag, MessageCircle, Bell, AlertCircle, Check } fr
 
 const notificationsData = [
   { id: 1, type: 'order', title: 'Commande expédiée', desc: 'Votre commande #CMD-1258 est en route', time: 'Il y a 30 min', read: false, icon: Package, color: '#3B82F6' },
-  { id: 2, type: 'promo', title: 'Promo -20% sur le Miel', desc: 'Le miel de Casamance est en promotion !', time: 'Il y a 2h', read: false, icon: Tag, color: '#F97316' },
+  { id: 2, type: 'promo', title: 'Promo -20% sur le Ciment', desc: 'Le Ciment CEM II est en promotion !', time: 'Il y a 2h', read: false, icon: Tag, color: '#F97316' },
   { id: 3, type: 'message', title: 'Nouveau message', desc: 'Amadou Ba : Votre commande est prête', time: 'Il y a 3h', read: false, icon: MessageCircle, color: '#0B6B32' },
-  { id: 4, type: 'stock', title: 'Retour en stock', desc: 'Les Arachides Décortiquées sont de retour !', time: 'Hier', read: true, icon: AlertCircle, color: '#22C55E' },
+  { id: 4, type: 'stock', title: 'Retour en stock', desc: 'Les Sacs de Ciment CEM II sont de retour !', time: 'Hier', read: true, icon: AlertCircle, color: '#22C55E' },
   { id: 5, type: 'order', title: 'Commande livrée', desc: 'Votre commande #CMD-1254 a été livrée', time: 'Hier', read: true, icon: Check, color: '#22C55E' },
-  { id: 6, type: 'promo', title: '🔥 Offre flash', desc: 'Mangues Kent à -17% jusqu\'au 1er juin', time: 'Il y a 2j', read: true, icon: Tag, color: '#EF4444' },
+  { id: 6, type: 'promo', title: '🔥 Offre flash', desc: 'Peinture Batimat -17% jusqu\'au 1er juin', time: 'Il y a 2j', read: true, icon: Tag, color: '#EF4444' },
   { id: 7, type: 'system', title: 'Bienvenue sur batilien !', desc: 'Découvrez les meilleurs produits locaux', time: 'Il y a 5j', read: true, icon: Bell, color: '#6B7280' },
 ];
 

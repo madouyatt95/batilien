@@ -34,22 +34,22 @@ export default function UssdDemoPage() {
 Entrez votre choix:`;
       case 'prices':
         return `Prix Dakar (Gros)
-- Oignon: 450F/Kg
-- Tomate: 800F/Kg
-- Arachide: 600F/Kg
+- Ciment: 4500F/Sac
+- Fer T12: 5200F/Barre
+- Peinture 20L: 28000F
 ---
 0. Retour`;
       case 'orders':
         return `Commandes
-1 nvl: 500Kg Oignon
+1 nvl: 50 Sacs Ciment
 (Fatou Diop)
 ---
 1. Accepter
 0. Retour`;
       case 'weather':
-        return `Météo Niayes
-Pluies fortes prévues demain.
-Protégez semis!
+        return `Alerte Chantier Dakar
+Fortes pluies prévues demain.
+Protégez vos fondations!
 ---
 0. Retour`;
       case 'error':
@@ -70,7 +70,7 @@ Protégez semis!
       <div style={{ textAlign: 'center', color: '#fff', marginBottom: 30 }}>
         <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>Démo USSD (*123#)</h1>
         <p style={{ fontSize: 14, opacity: 0.8, maxWidth: 300, margin: '0 auto' }}>
-          Simulation de l'interface hors-ligne pour les producteurs sans smartphone ni connexion internet.
+          Simulation de l'interface hors-ligne pour les artisans sans smartphone ni connexion internet.
         </p>
       </div>
 

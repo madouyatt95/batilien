@@ -8,10 +8,10 @@ import { ChevronLeft, MapPin, Star, Heart, MessageCircle, Check, Phone, Shopping
 import { formatPrice } from '@/lib/utils';
 
 const producers = [
-  { id: 'producer-1', name: 'Amadou Ba', farm: 'Ferme Ba', region: 'Kolda', bio: 'Exploitant agricole depuis 15 ans à Kolda. Spécialisé en mangues Kent, céréales et produits laitiers. Certification bio depuis 2020.', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=250&fit=crop', verified: true, rating: 4.7, reviewCount: 67, memberSince: '2020', specialties: ['Fruits', 'Céréales', 'Laitiers'] },
-  { id: 'producer-2', name: 'Ousmane Diallo', farm: 'Ferme du Saloum', region: 'Fatick', bio: 'Producteur de riz local et de tomates dans la vallée du Saloum. Pratiques agricoles durables et respect de la terre.', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=250&fit=crop', verified: true, rating: 4.5, reviewCount: 43, memberSince: '2021', specialties: ['Céréales', 'Légumes'] },
-  { id: 'producer-3', name: 'Alpha Ndiaye', farm: 'Alpha Trading', region: 'Thiès', bio: 'Grossiste et producteur d\'oignons et de pommes de terre. Approvisionnement régulier des marchés de Dakar.', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&h=250&fit=crop', verified: false, rating: 4.3, reviewCount: 28, memberSince: '2022', specialties: ['Tubercules', 'Légumes'] },
-  { id: 'producer-4', name: 'Mariama Sow', farm: 'Coopérative Casamance', region: 'Ziguinchor', bio: 'Coopérative de femmes productrices de miel bio et d\'élevage de volailles fermières en Casamance.', photo: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1595855759920-86582396756a?w=600&h=250&fit=crop', verified: true, rating: 4.8, reviewCount: 52, memberSince: '2019', specialties: ['Miel', 'Volaille'] },
+  { id: 'producer-1', name: 'Amadou Ba', farm: 'Ba BTP', region: 'Kolda', bio: 'Artisan polyvalent depuis 15 ans à Kolda. Spécialisé en gros œuvre, maçonnerie et rénovation. Certifié BâtiLien depuis 2020.', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=250&fit=crop', verified: true, rating: 4.7, reviewCount: 67, memberSince: '2020', specialties: ['Maçonnerie', 'Gros Œuvre', 'Rénovation'] },
+  { id: 'producer-2', name: 'Ousmane Diallo', farm: 'Diallo Électricité', region: 'Fatick', bio: 'Électricien qualifié et plombier. Interventions rapides en région de Fatick et Kaolack. Normes NF C 15-100.', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=250&fit=crop', verified: true, rating: 4.5, reviewCount: 43, memberSince: '2021', specialties: ['Électricité', 'Plomberie'] },
+  { id: 'producer-3', name: 'Alpha Ndiaye', farm: 'Alpha Matériaux', region: 'Thiès', bio: 'Fournisseur de matériaux de construction : ciment, fer, sable, gravier. Livraison rapide sur Dakar et Thiès.', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=600&h=250&fit=crop', verified: false, rating: 4.3, reviewCount: 28, memberSince: '2022', specialties: ['Matériaux', 'Fourniture'] },
+  { id: 'producer-4', name: 'Mariama Sow', farm: 'Sow Déco & Peinture', region: 'Ziguinchor', bio: 'Coopérative d\'artisanes spécialisées en peinture décorative, revêtements muraux et finitions haut de gamme en Casamance.', photo: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&h=250&fit=crop', verified: true, rating: 4.8, reviewCount: 52, memberSince: '2019', specialties: ['Peinture', 'Décoration'] },
 ];
 
 export default function ProducerPublicPage() {
@@ -37,9 +37,9 @@ export default function ProducerPublicPage() {
   const producerProducts = products.filter(p => p.artisanId === producer.id && p.isAvailable);
 
   const reviews = [
-    { user: 'Fatou D.', rating: 5, comment: 'Excellents produits, toujours frais !', date: 'Il y a 2j' },
-    { user: 'Moussa F.', rating: 4, comment: 'Bonne qualité, livraison rapide.', date: 'Il y a 1 sem.' },
-    { user: 'Awa S.', rating: 5, comment: 'Je recommande vivement !', date: 'Il y a 2 sem.' },
+    { user: 'Fatou D.', rating: 5, comment: 'Excellent travail, très professionnel !', date: 'Il y a 2j' },
+    { user: 'Moussa F.', rating: 4, comment: 'Bonne qualité de finition, chantier propre.', date: 'Il y a 1 sem.' },
+    { user: 'Awa S.', rating: 5, comment: 'Je recommande vivement cet artisan !', date: 'Il y a 2 sem.' },
   ];
 
   return (
@@ -68,7 +68,7 @@ export default function ProducerPublicPage() {
           <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginBottom: 16 }}>
             <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producer.rating}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Note</p></div>
             <div style={{ width: 1, background: 'var(--border)' }} />
-            <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producerProducts.length}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Produits</p></div>
+            <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producerProducts.length}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Services</p></div>
             <div style={{ width: 1, background: 'var(--border)' }} />
             <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producer.reviewCount}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Avis</p></div>
           </div>
@@ -106,7 +106,7 @@ export default function ProducerPublicPage() {
           </h3>
           {[
             { label: 'Respect des délais', value: 98, color: '#16A34A' },
-            { label: 'Qualité des produits', value: Math.round(producer.rating * 20), color: '#3B82F6' },
+            { label: 'Qualité des prestations', value: Math.round(producer.rating * 20), color: '#3B82F6' },
             { label: 'Résolution de litiges', value: 95, color: '#8B5CF6' },
             { label: 'Satisfaction client', value: 97, color: '#F59E0B' },
           ].map((metric) => (
@@ -126,7 +126,7 @@ export default function ProducerPublicPage() {
       {/* Produits */}
       <div style={{ padding: '0 20px 16px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700 }}>Ses produits ({producerProducts.length})</h3>
+          <h3 style={{ fontSize: 15, fontWeight: 700 }}>Ses services ({producerProducts.length})</h3>
         </div>
         <div className="product-grid">
           {producerProducts.map(product => (
@@ -181,7 +181,7 @@ export default function ProducerPublicPage() {
                 <textarea
                   value={contactMsg}
                   onChange={e => setContactMsg(e.target.value)}
-                  placeholder="Bonjour, je suis intéressé par vos produits..."
+                  placeholder="Bonjour, je suis intéressé par vos services..."
                   style={{ width: '100%', padding: '14px 16px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 14, minHeight: 120, resize: 'none', fontFamily: 'inherit' }}
                   required
                 />

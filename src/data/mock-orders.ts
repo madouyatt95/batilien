@@ -213,19 +213,19 @@ export const regionSales: RegionSales[] = [
 ];
 
 export const recentActivity: ActivityItem[] = [
-  { id: 'act-1', message: 'Nouvel artisan inscrit : Menuiserie Sow', time: 'Il y a 5 min', type: 'user' },
-  { id: 'act-2', message: 'Commande #BL-2024-1258 confirmée', time: 'Il y a 12 min', type: 'order' },
-  { id: 'act-3', message: 'Paiement reçu : 715 000 FCFA', time: 'Il y a 18 min', type: 'payment' },
-  { id: 'act-4', message: 'Nouveau produit : Carrelage Grès 80x80', time: 'Il y a 25 min', type: 'product' },
-  { id: 'act-5', message: 'Réclamation ouverte : Retard livraison ciment', time: 'Il y a 42 min', type: 'complaint' },
+  { id: 'act-1', message: 'Nouvel artisan inscrit : Entreprise Diop BTP', time: 'Il y a 5 min', type: 'user' },
+  { id: 'act-2', message: 'Devis #BL-2024-1258 accepté', time: 'Il y a 12 min', type: 'order' },
+  { id: 'act-3', message: "Paiement d'acompte reçu : 715 000 FCFA", time: 'Il y a 18 min', type: 'payment' },
+  { id: 'act-4', message: 'Nouveau service : Rénovation Salle de Bain', time: 'Il y a 25 min', type: 'product' },
+  { id: 'act-5', message: 'Réclamation ouverte : Retard intervention plomberie', time: 'Il y a 42 min', type: 'complaint' },
 ];
 
 export const alerts: AlertItem[] = [
-  { id: 'alert-1', label: 'Artisans en attente de vérification', count: 18, type: 'warning' },
-  { id: 'alert-2', label: 'Matériaux en rupture de stock', count: 12, type: 'danger' },
-  { id: 'alert-3', label: 'Commandes en attente', count: 27, type: 'warning' },
-  { id: 'alert-4', label: 'Réclamations non traitées', count: 6, type: 'danger' },
-  { id: 'alert-5', label: 'Paiements en attente de retrait', count: 9, type: 'info' },
+  { id: 'alert-1', label: 'Artisans/Prestataires en attente de vérification', count: 18, type: 'warning' },
+  { id: 'alert-2', label: 'Matériel de location indisponible', count: 12, type: 'danger' },
+  { id: 'alert-3', label: 'Chantiers en attente de démarrage', count: 27, type: 'warning' },
+  { id: 'alert-4', label: 'Réclamations chantiers non traitées', count: 6, type: 'danger' },
+  { id: 'alert-5', label: 'Factures en attente de paiement', count: 9, type: 'info' },
 ];
 
 export const artisanMonthlyStats = {

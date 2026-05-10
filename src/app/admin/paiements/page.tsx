@@ -23,7 +23,7 @@ export default function AdminPaiementsPage() {
         {[
           { label: 'Revenus plateforme', value: formatPrice(24580000), icon: <DollarSign size={20} />, bg: '#EAF7EF', color: '#0B6B32' },
           { label: 'Commissions', value: formatPrice(1845000), icon: <DollarSign size={20} />, bg: '#FEF3C7', color: '#D97706' },
-          { label: 'Retraits producteurs', value: formatPrice(235000), icon: <ArrowDownCircle size={20} />, bg: '#FFF7ED', color: '#F97316' },
+          { label: 'Retraits artisans', value: formatPrice(235000), icon: <ArrowDownCircle size={20} />, bg: '#FFF7ED', color: '#F97316' },
           { label: 'En attente', value: formatPrice(85000), icon: <Clock size={20} />, bg: '#FEF2F2', color: '#EF4444' },
         ].map((s, i) => (
           <div key={i} className="stat-card">
@@ -56,7 +56,7 @@ export default function AdminPaiementsPage() {
       <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>Demandes de retrait</h3>
       <div className="card">
         <table className="data-table">
-          <thead><tr><th>Producteur</th><th>Montant</th><th>Méthode</th><th>Statut</th><th>Date</th></tr></thead>
+          <thead><tr><th>Artisan</th><th>Montant</th><th>Méthode</th><th>Statut</th><th>Date</th></tr></thead>
           <tbody>
             {withdrawals.map(w => (
               <tr key={w.id}>

@@ -2,7 +2,7 @@
 export const catalogCategories = [
   'Ciment & Béton', 'Fer & Métaux', 'Plomberie', 'Électricité',
   'Peinture & Finition', 'Carrelage & Revêtement', 'Menuiserie & Bois',
-  'Quincaillerie', 'Outillage', 'BâtiShare (Location)'
+  'Quincaillerie', 'Outillage', 'BâtiShare (Location)', 'Prestations & Services'
 ];
 
 export const productCatalog = [
@@ -63,6 +63,26 @@ export const productCatalog = [
   { name: 'Fenêtre aluminium coulissante', category: 'Menuiserie & Bois', unit: 'Unité' },
   { name: 'Contreplaqué okoumé 15mm', category: 'Menuiserie & Bois', unit: 'Panneau' },
   { name: 'Chevron sapin 63x75 4m', category: 'Menuiserie & Bois', unit: 'Unité' },
+
+  // BâtiShare (Location)
+  { name: 'Bétonnière électrique 160L', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Échafaudage roulant acier 3m', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Perceuse visseuse professionnelle', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Ponceuse girafe', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Mini-pelle 1.5t', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Camion benne 3.5t', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Laser de chantier rotatif', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Groupe électrogène 3000W', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Compresseur 50L', category: 'BâtiShare (Location)', unit: 'Jour' },
+  { name: 'Carotteuse diamant', category: 'BâtiShare (Location)', unit: 'Jour' },
+
+  // Prestations & Services
+  { name: 'Rénovation Salle de Bain Complète', category: 'Prestations & Services', unit: 'Forfait' },
+  { name: 'Peinture Appartement Complet', category: 'Prestations & Services', unit: 'Forfait' },
+  { name: 'Pose de Carrelage (au m²)', category: 'Prestations & Services', unit: 'm²' },
+  { name: 'Dépannage Plomberie Urgence', category: 'Prestations & Services', unit: 'Forfait' },
+  { name: 'Installation Électrique Standard', category: 'Prestations & Services', unit: 'Forfait' },
+  { name: 'Travaux de Toiture / Étanchéité', category: 'Prestations & Services', unit: 'Forfait' },
 ];
 
 // Spécialisations métier BTP

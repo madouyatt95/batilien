@@ -9,7 +9,7 @@ import { formatPrice, getCurrentLocation } from '@/lib/utils';
 import { useGalsenRegions } from '@/hooks/useGalsenAPI';
 import { metiers as SPECIALTIES_LIST } from '@/data/product-catalog';
 
-type ActivePanel = null | 'infos' | 'adresses' | 'paiement' | 'notifs' | 'favoris' | 'messages' | 'avis' | 'chat' | 'devenir_producteur';
+type ActivePanel = null | 'infos' | 'adresses' | 'paiement' | 'notifs' | 'favoris' | 'messages' | 'avis' | 'chat' | 'devenir_artisan';
 
 export default function ProfilPage() {
   const router = useRouter();
@@ -51,9 +51,9 @@ export default function ProfilPage() {
   const favProducts = products.filter(p => favorites.includes(p.id));
 
   const messages = [
-    { id: 1, from: 'Amadou Ba', photo: '👨‍🌾', lastMsg: 'Votre commande de mangues est prête pour la livraison', time: 'Il y a 2h', unread: true },
-    { id: 2, from: 'Ousmane Diallo', photo: '👨‍🌾', lastMsg: 'Merci pour votre commande de riz !', time: 'Hier', unread: false },
-    { id: 3, from: 'Support batilien', photo: '🌿', lastMsg: 'Bienvenue sur batilien ! N\'hésitez pas à nous contacter.', time: 'Il y a 3j', unread: false },
+    { id: 1, from: 'Amadou Ba', photo: '👷', lastMsg: 'Votre devis pour le carrelage est prêt', time: 'Il y a 2h', unread: true },
+    { id: 2, from: 'Ousmane Diallo', photo: '👷', lastMsg: 'Merci pour votre commande de matériaux !', time: 'Hier', unread: false },
+    { id: 3, from: 'Support BâtiLien', photo: '🏗️', lastMsg: 'Bienvenue sur BâtiLien ! N\'hésitez pas à nous contacter.', time: 'Il y a 3j', unread: false },
   ];
 
   const [openConversation, setOpenConversation] = useState<number | null>(null);
@@ -61,19 +61,19 @@ export default function ProfilPage() {
   const [isRecordingVoice, setIsRecordingVoice] = useState(false);
   const [chatMessages, setChatMessages] = useState<Record<number, Array<{ text?: string; fromMe: boolean; time: string; voice?: { duration: number } }>>>({
     1: [
-      { text: 'Bonjour, j\'ai commandé 3 kg de mangues Kent', fromMe: true, time: '10:15' },
-      { text: 'Bonjour Fatou ! Oui je vois votre commande #CMD-1258', fromMe: false, time: '10:18' },
-      { text: 'Les mangues sont récoltées ce matin, très belles qualité', fromMe: false, time: '10:19' },
+      { text: 'Bonjour, j\'ai demandé un devis pour la pose de carrelage', fromMe: true, time: '10:15' },
+      { text: 'Bonjour Fatou ! Oui je vois votre demande #DEV-1258', fromMe: false, time: '10:18' },
+      { text: 'Le matériel est prêt, intervention prévue demain matin', fromMe: false, time: '10:19' },
       { text: 'Super ! Quand la livraison est-elle prévue ?', fromMe: true, time: '10:22' },
-      { text: 'Votre commande de mangues est prête pour la livraison', fromMe: false, time: '11:30' },
+      { text: 'Votre devis pour le carrelage est prêt', fromMe: false, time: '11:30' },
     ],
     2: [
-      { text: 'Bonjour, le riz est bien arrivé', fromMe: true, time: 'Hier 14:20' },
-      { text: 'Merci pour votre commande de riz !', fromMe: false, time: 'Hier 14:35' },
+      { text: 'Bonjour, les matériaux sont bien arrivés', fromMe: true, time: 'Hier 14:20' },
+      { text: 'Merci pour votre commande de matériaux !', fromMe: false, time: 'Hier 14:35' },
       { text: 'N\'hésitez pas à recommander 😊', fromMe: false, time: 'Hier 14:36' },
     ],
     3: [
-      { text: 'Bienvenue sur batilien ! N\'hésitez pas à nous contacter.', fromMe: false, time: 'Il y a 3j' },
+      { text: 'Bienvenue sur BâtiLien ! N\'hésitez pas à nous contacter.', fromMe: false, time: 'Il y a 3j' },
       { text: 'Merci ! L\'app est très bien faite', fromMe: true, time: 'Il y a 3j' },
     ],
   });
@@ -88,8 +88,8 @@ export default function ProfilPage() {
   };
 
   const reviews = [
-    { id: 1, product: 'Mangues Kent', rating: 5, comment: 'Excellentes mangues, très sucrées !', date: 'Il y a 3j' },
-    { id: 2, product: 'Riz Local Étuvé', rating: 4, comment: 'Bon riz, livraison rapide.', date: 'Il y a 1 sem.' },
+    { id: 1, product: 'Rénovation Salle de bain', rating: 5, comment: 'Excellent travail, finitions impeccables !', date: 'Il y a 3j' },
+    { id: 2, product: 'Location Bétonnière', rating: 4, comment: 'Matériel en bon état.', date: 'Il y a 1 sem.' },
   ];
 
   // ═══ PANEL: Infos personnelles ═══
@@ -195,8 +195,8 @@ export default function ProfilPage() {
           {[
             { key: 'orders' as const, label: 'Commandes', desc: 'Suivi des commandes et livraisons' },
             { key: 'promos' as const, label: 'Promotions', desc: 'Offres et réductions exclusives' },
-            { key: 'messages' as const, label: 'Messages', desc: 'Messages des producteurs' },
-            { key: 'newsletter' as const, label: 'Newsletter', desc: 'Actualités agricoles hebdomadaires' },
+            { key: 'messages' as const, label: 'Messages', desc: 'Messages des artisans/loueurs' },
+            { key: 'newsletter' as const, label: 'Newsletter', desc: 'Actualités BTP hebdomadaires' },
           ].map(item => (
             <div key={item.key} className="card" style={{ padding: 16, marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
@@ -396,13 +396,13 @@ export default function ProfilPage() {
     );
   }
 
-  // ═══ PANEL: Devenir Producteur ═══
-  if (activePanel === 'devenir_producteur') {
+  // ═══ PANEL: Devenir Artisan ═══
+  if (activePanel === 'devenir_artisan') {
     return (
       <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 80 }}>
         <div className="page-header">
           <button onClick={() => setActivePanel(null)}><ChevronLeft size={24} /></button>
-          <h1>Devenir producteur</h1>
+          <h1>Devenir Artisan/Prestataire</h1>
           <div style={{ width: 24 }} />
         </div>
         <div style={{ padding: 20 }}>
@@ -417,16 +417,16 @@ export default function ProfilPage() {
             <div style={{ background: '#F0FDF4', color: '#22C55E', padding: '20px', borderRadius: 12, textAlign: 'center', border: '1px solid #BBF7D0', marginTop: 40 }}>
               <span style={{ fontSize: 40, display: 'block', marginBottom: 10 }}>✅</span>
               <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Félicitations !</p>
-              <p style={{ fontSize: 13, color: '#166534' }}>Votre compte producteur a été approuvé. Vous pouvez maintenant basculer en mode producteur depuis votre profil.</p>
+              <p style={{ fontSize: 13, color: '#166534' }}>Votre compte a été approuvé. Vous pouvez maintenant basculer en mode artisan depuis votre profil.</p>
               <button className="btn btn-primary btn-block" style={{ marginTop: 20 }} onClick={() => setActivePanel(null)}>Retour au profil</button>
             </div>
           ) : (
             <>
-              <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 20 }}>Remplissez ce formulaire pour rejoindre notre réseau de producteurs vérifiés. Vos produits seront visibles par des milliers d'acheteurs.</p>
+              <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 20 }}>Remplissez ce formulaire pour rejoindre notre réseau d'artisans et entreprises vérifiés. Vos services seront visibles par des milliers de clients.</p>
               
               <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom de l'exploitation</label>
-                <input value={formReq.companyName} onChange={e => setFormReq({...formReq, companyName: e.target.value})} placeholder="ex: Ferme du Saloum" style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none' }} />
+                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom de l'entreprise / Artisan</label>
+                <input value={formReq.companyName} onChange={e => setFormReq({...formReq, companyName: e.target.value})} placeholder="ex: SénéBTP, LocaMat..." style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none' }} />
               </div>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Région</label>
@@ -548,11 +548,11 @@ export default function ProfilPage() {
 
         {user?.id?.startsWith('producer') || (existingReq && existingReq.status === 'approuve') ? (
           <button onClick={() => { switchRole(); router.replace('/artisan'); }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: 14, borderRadius: 12, background: 'var(--accent)', color: '#fff', fontWeight: 600, fontSize: 14, marginTop: 8 }}>
-            <RefreshCw size={18} /> Passer en mode Producteur
+            <RefreshCw size={18} /> Passer en mode Artisan
           </button>
         ) : (
-          <button onClick={() => setActivePanel('devenir_producteur')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: 14, borderRadius: 12, background: 'var(--accent-light)', color: 'var(--accent)', fontWeight: 600, fontSize: 14, marginTop: 8, border: '1.5px solid var(--accent)' }}>
-            <RefreshCw size={18} /> {existingReq && existingReq.status === 'en_attente' ? 'Demande producteur en cours' : 'Devenir producteur'}
+          <button onClick={() => setActivePanel('devenir_artisan')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: 14, borderRadius: 12, background: 'var(--accent-light)', color: 'var(--accent)', fontWeight: 600, fontSize: 14, marginTop: 8, border: '1.5px solid var(--accent)' }}>
+            <RefreshCw size={18} /> {existingReq && existingReq.status === 'en_attente' ? 'Demande artisan en cours' : 'Devenir Artisan/Prestataire'}
           </button>
         )}
 

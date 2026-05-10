@@ -324,7 +324,7 @@ export default function ClientHomePage() {
             <div className={styles.heroOverlay} />
             <div className={styles.heroContent}>
               <h2>Produits frais</h2>
-              <p>direct de nos producteurs locaux</p>
+              <p>direct de nos artisans qualifiés</p>
               <button className={styles.heroBtn}>Découvrir</button>
             </div>
           </div>

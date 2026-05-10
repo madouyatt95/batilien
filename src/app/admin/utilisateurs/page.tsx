@@ -7,8 +7,8 @@ import { ShieldCheck, Search, Edit, Ban, Mail } from 'lucide-react';
 
 function UtilisateursContent() {
   const searchParams = useSearchParams();
-  const type = searchParams.get('type') || 'producteurs';
-  const initialUsers: any[] = type === 'producteurs' ? allProducers : [buyerUser];
+  const type = searchParams.get('type') || 'artisans';
+  const initialUsers: any[] = type === 'artisans' ? allProducers : [buyerUser];
   
   const [usersList, setUsersList] = useState(initialUsers);
 
@@ -26,7 +26,7 @@ function UtilisateursContent() {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <h1 style={{ fontSize: 22, fontWeight: 800 }}>
-          {type === 'producteurs' ? 'Producteurs' : type === 'acheteurs' ? 'Acheteurs' : 'Administrateurs'}
+          {type === 'artisans' ? 'Artisans' : type === 'acheteurs' ? 'Clients' : 'Administrateurs'}
         </h1>
         <div className="search-bar" style={{ maxWidth: 300 }}>
           <Search size={18} color="#9CA3AF" />

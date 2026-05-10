@@ -2,10 +2,10 @@
 import { Star } from 'lucide-react';
 
 const reviews = [
-  { id: 1, user: 'Fatou Diop', product: 'Mangues Kent', rating: 5, comment: 'Excellente qualité, très sucrées !', date: '18 mai 2024' },
-  { id: 2, user: 'Alpha Trading', product: 'Maïs Séché', rating: 4, comment: 'Bon produit, livraison rapide.', date: '15 mai 2024' },
-  { id: 3, user: 'Aissatou Kane', product: 'Miel Local', rating: 5, comment: 'Miel pur et délicieux, je recommande.', date: '14 mai 2024' },
-  { id: 4, user: 'Moustafa Fall', product: 'Oignons Rosés', rating: 3, comment: 'Qualité correcte mais quelques oignons abîmés.', date: '12 mai 2024' },
+  { id: 1, user: 'Fatou Diop', product: 'Ciment CEM II', rating: 5, comment: 'Excellente qualité, livraison rapide !', date: '18 mai 2024' },
+  { id: 2, user: 'Alpha Trading', product: 'Sable de Rivière', rating: 4, comment: 'Bon produit, livraison rapide.', date: '15 mai 2024' },
+  { id: 3, user: 'Aissatou Kane', product: 'Peinture Acrylique 15L', rating: 5, comment: 'Excellente couvrance, je recommande.', date: '14 mai 2024' },
+  { id: 4, user: 'Moustafa Fall', product: 'Carrelage 60x60', rating: 3, comment: 'Qualité correcte mais quelques carreaux fêlés.', date: '12 mai 2024' },
 ];
 
 export default function AdminAvisPage() {

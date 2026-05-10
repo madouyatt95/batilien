@@ -4,7 +4,7 @@ import { Tag, Plus } from 'lucide-react';
 const promos = [
   { id: 1, name: 'Bienvenue -10%', type: 'Réduction', value: '10%', usage: 245, status: 'active', end: '30 juin 2024' },
   { id: 2, name: 'Livraison gratuite', type: 'Livraison', value: '0 FCFA', usage: 89, status: 'active', end: '15 juin 2024' },
-  { id: 3, name: 'Promo Mangues', type: 'Produit', value: '15%', usage: 56, status: 'expire', end: '10 mai 2024' },
+  { id: 3, name: 'Promo Peinture', type: 'Produit', value: '15%', usage: 56, status: 'expire', end: '10 mai 2024' },
 ];
 
 export default function AdminPromotionsPage() {

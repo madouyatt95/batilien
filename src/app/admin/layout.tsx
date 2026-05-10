@@ -11,7 +11,7 @@ const menuItems = [
   { id: 'utilisateurs', label: 'Utilisateurs', icon: <Users size={18} />, href: '/admin/utilisateurs',
     children: [
       { label: 'Acheteurs', href: '/admin/utilisateurs?type=acheteurs' },
-      { label: 'Producteurs', href: '/admin/utilisateurs?type=producteurs' },
+      { label: 'Artisans', href: '/admin/utilisateurs?type=artisans' },
       { label: 'Admins', href: '/admin/utilisateurs?type=admins' },
     ]
   },

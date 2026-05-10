@@ -8,7 +8,7 @@ import { categories as globalCategories } from '@/data/mock-categories';
 import { productCatalog, catalogCategories } from '@/data/product-catalog';
 import { Product } from '@/types';
 
-export default function MesProduitsPage() {
+export default function MesServicesPage() {
   const [tab, setTab] = useState('tous');
   const myProducts = products.filter(p => p.artisanId === 'producer-1');
   const tabs = [
@@ -92,11 +92,11 @@ export default function MesProduitsPage() {
     setTimeout(() => {
       setFormData({
         ...formData,
-        name: 'Oignons Galmi de qualité',
+        name: 'Carrelage Grès Cérame',
         price: '350',
         stock: '500',
-        description: 'Récolte fraîche d\'oignons Galmi bien secs et de bonne taille. Prêts pour le groupage.',
-        categoryId: globalCategories.find(c => c.name.includes('Légumes'))?.id || globalCategories[0].id,
+        description: 'Carrelage grès cérame 60x60, haute résistance. Finition satinée, idéal pour salon et pièces humides.',
+        categoryId: globalCategories.find(c => c.name.includes('Carrelage'))?.id || globalCategories[0].id,
       });
       setIsListening(false);
       showToast('✅ Saisie vocale terminée et reconnue !');
@@ -114,7 +114,7 @@ export default function MesProduitsPage() {
       unit: product.unit,
       customUnit: '',
       stock: product.stock.toString(),
-      quality: product.isOrganic ? 'Bio' : 'Standard',
+      quality: product.isOrganic ? 'Premium' : 'Standard',
     });
     setShowAddForm(true);
   };
@@ -131,24 +131,24 @@ export default function MesProduitsPage() {
       // Update existing product
       setLocalProducts(prev => prev.map(p => p.id === editingProduct.id ? {
         ...p,
-        name: formData.name + (formData.quality === 'Bio' && !formData.name.includes('Bio') ? ' (Bio)' : ''),
+        name: formData.name + (formData.quality === 'Premium' && !formData.name.includes('Premium') ? ' (Premium)' : ''),
         price: Number(formData.price),
         unit: finalUnit,
         category: finalCategoryName,
         description: formData.description || p.description,
         stock: Number(formData.stock),
-        isOrganic: formData.quality === 'Bio',
+        isOrganic: formData.quality === 'Premium',
         status: Number(formData.stock) === 0 ? 'en_rupture' : 'en_vente',
       } : p));
       showToast('✅ Produit modifié avec succès !');
     } else {
       const newProduct: Product = {
         id: `prod-${Date.now()}`,
-        name: formData.name + (formData.quality === 'Bio' ? ' (Bio)' : ''),
+        name: formData.name + (formData.quality === 'Premium' ? ' (Premium)' : ''),
         artisanId: 'producer-1',
         artisanName: 'Amadou Ba',
         region: 'Kolda',
-        companyName: 'Ferme Ba',
+        companyName: 'Ba BTP',
         city: 'Kolda',
         price: Number(formData.price),
         currency: 'FCFA',
@@ -162,7 +162,7 @@ export default function MesProduitsPage() {
         stock: Number(formData.stock),
         isAvailable: true,
         isLowStock: false,
-        isOrganic: formData.quality === 'Bio',
+        isOrganic: formData.quality === 'Premium',
         delivery: true,
         freeDelivery: false,
         createdAt: new Date().toISOString(),
@@ -187,7 +187,7 @@ export default function MesProduitsPage() {
             <button onClick={() => { setShowAddForm(false); setEditingProduct(null); }} style={{ width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', background: 'transparent', border: 'none' }}>
               <span style={{ fontSize: 24 }}>←</span>
             </button>
-            <h1 style={{ flex: 1, fontSize: 18, margin: 0 }}>{editingProduct ? 'Modifier le produit' : 'Nouveau produit'}</h1>
+            <h1 style={{ flex: 1, fontSize: 18, margin: 0 }}>{editingProduct ? 'Modifier' : 'Nouveau Service/Matériel'}</h1>
             
             {/* BOUTON MICROPHONE */}
             <button 
@@ -216,12 +216,12 @@ export default function MesProduitsPage() {
             <div className="card" style={{ padding: 20, marginBottom: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 16 }}>Informations générales</h3>
               <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom du produit <span style={{color: '#EF4444'}}>*</span></label>
+                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom du service/matériel <span style={{color: '#EF4444'}}>*</span></label>
                 <select value={formData.name} onChange={e => {
                   const cat = productCatalog.find(p => p.name === e.target.value);
                   setFormData({...formData, name: e.target.value, unit: cat?.unit || 'Kg', categoryId: globalCategories.find(c => c.name === cat?.category)?.id || globalCategories[0].id });
                 }} style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', background: '#fff' }}>
-                  <option value="">Sélectionnez un produit...</option>
+                  <option value="">Sélectionnez un service/matériel...</option>
                   {catalogCategories.map(cat => (
                     <optgroup key={cat} label={cat}>
                       {productCatalog.filter(p => p.category === cat).map(p => (
@@ -230,7 +230,7 @@ export default function MesProduitsPage() {
                     </optgroup>
                   ))}
                 </select>
-                <button type="button" onClick={() => setShowSuggestModal(true)} style={{ marginTop: 8, fontSize: 12, color: '#3B82F6', fontWeight: 600, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>+ Suggérer un nouveau produit</button>
+                <button type="button" onClick={() => setShowSuggestModal(true)} style={{ marginTop: 8, fontSize: 12, color: '#3B82F6', fontWeight: 600, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>+ Suggérer une nouveauté</button>
               </div>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Catégorie</label>
@@ -249,13 +249,13 @@ export default function MesProduitsPage() {
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Label de Qualité</label>
                 <select value={formData.quality} onChange={e => setFormData({...formData, quality: e.target.value})} style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', background: '#fff' }}>
                   <option value="Standard">Standard</option>
-                  <option value="Bio">Certifié Bio</option>
+                  <option value="Bio">Haut de gamme</option>
                   <option value="Premium/Export">Qualité Premium / Export</option>
                 </select>
               </div>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Description</label>
-                <textarea value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} rows={3} placeholder="Décrivez votre produit..." style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', resize: 'vertical' }} />
+                <textarea value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} rows={3} placeholder="Décrivez votre service ou matériel..." style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', resize: 'vertical' }} />
               </div>
             </div>
 
@@ -271,11 +271,10 @@ export default function MesProduitsPage() {
                   <select value={formData.unit} onChange={e => setFormData({...formData, unit: e.target.value})} style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none', background: '#fff' }}>
                     <option value="Kg">Kg</option>
                     <option value="Tonne">Tonne</option>
-                    <option value="Litre">Litre</option>
-                    <option value="Sac (50kg)">Sac (50kg)</option>
-                    <option value="Sac (25kg)">Sac (25kg)</option>
-                    <option value="Carton">Carton</option>
-                    <option value="Cagette">Cagette</option>
+                    <option value="Jour">Jour (Location)</option>
+                    <option value="Heure">Heure (Prestation)</option>
+                    <option value="Forfait">Forfait (Global)</option>
+                    <option value="m²">m² (Surface)</option>
                     <option value="Unité">Unité (Pièce)</option>
                     <option value="Autre">Autre...</option>
                   </select>
@@ -294,7 +293,7 @@ export default function MesProduitsPage() {
             </div>
 
             <div className="card" style={{ padding: 20, marginBottom: 24 }}>
-              <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 16 }}>Photos du produit <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)' }}>(4 max)</span></h3>
+              <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 16 }}>Photos <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)' }}>(4 max)</span></h3>
               <div style={{ width: '100%', padding: '30px', border: '2px dashed var(--primary)', borderRadius: 12, textAlign: 'center', background: 'var(--primary-light)', cursor: 'pointer' }}>
                 <span style={{ fontSize: 24, display: 'block', marginBottom: 8 }}>📸</span>
                 <p style={{ fontSize: 13, color: 'var(--primary)', fontWeight: 600 }}>Taper pour ajouter des photos</p>
@@ -303,7 +302,7 @@ export default function MesProduitsPage() {
             </div>
 
             <button className="btn btn-primary btn-block" onClick={handleAddProduct}>
-              {editingProduct ? 'Enregistrer les modifications' : 'Mettre en vente'}
+              {editingProduct ? 'Enregistrer les modifications' : 'Publier'}
             </button>
             <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => { setShowAddForm(false); setEditingProduct(null); }}>
               Annuler
@@ -313,7 +312,7 @@ export default function MesProduitsPage() {
       ) : (
         <>
           <div className="page-header">
-            <h1 style={{ flex: 1 }}>Mes produits</h1>
+            <h1 style={{ flex: 1 }}>Mes Services & Matériels</h1>
             <button onClick={() => setShowAddForm(true)} style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Plus size={20} color="#fff" />
             </button>
@@ -334,7 +333,7 @@ export default function MesProduitsPage() {
                 
                 <div style={{ background: 'var(--surface)', borderRadius: 12, overflow: 'hidden', border: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', background: 'var(--bg)', padding: '12px 16px', fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>
-                    <div style={{ flex: 2 }}>PRODUIT</div>
+                    <div style={{ flex: 2 }}>SERVICE / MATÉRIEL</div>
                     <div style={{ flex: 1, textAlign: 'center' }}>PRIX (FCFA)</div>
                     <div style={{ flex: 1, textAlign: 'center' }}>STOCK</div>
                   </div>
@@ -463,7 +462,7 @@ export default function MesProduitsPage() {
                 <div>
                   <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Alerte Anti-Gaspi Activée !</h4>
                   <p style={{ margin: '4px 0 0', fontSize: 12, color: '#A1A1AA', lineHeight: 1.4 }}>
-                    Le produit <strong style={{ color: '#fff' }}>{flashSaleProduct.name}</strong> a été mis en Vente Flash (-{flashSaleProduct.discount}%). Il est désormais mis en avant sur la page d'accueil des acheteurs.
+                    Le service/matériel <strong style={{ color: '#fff' }}>{flashSaleProduct.name}</strong> a été mis en Vente Flash (-{flashSaleProduct.discount}%). Il est désormais mis en avant sur la page d'accueil des acheteurs.
                   </p>
                 </div>
               </div>
@@ -477,21 +476,21 @@ export default function MesProduitsPage() {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'flex-end' }} onClick={() => setShowSuggestModal(false)}>
           <div style={{ background: 'var(--surface)', width: '100%', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: '24px 24px 40px', maxHeight: '90vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 700 }}>💡 Suggérer un produit</h2>
+              <h2 style={{ fontSize: 18, fontWeight: 700 }}>💡 Suggérer une nouveauté</h2>
               <button onClick={() => setShowSuggestModal(false)} style={{ background: 'var(--bg)', width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', fontSize: 16 }}>✕</button>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Ce produit n'est pas dans le catalogue ? Envoyez une demande à l'administrateur pour l'ajouter.</p>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Ce service/matériel n'est pas dans le catalogue ? Envoyez une demande à l'administrateur pour l'ajouter.</p>
             <form onSubmit={e => { e.preventDefault(); setShowSuggestModal(false); setSuggestForm({ name: '', category: '', description: '', comment: '' }); showToast('📩 Suggestion envoyée ! L\'admin la validera sous 48h.'); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Nom du produit <span style={{color:'#EF4444'}}>*</span></label>
-                <input required value={suggestForm.name} onChange={e => setSuggestForm({...suggestForm, name: e.target.value})} placeholder="Ex: Fonio blanc" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
+                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Nom de l'élément <span style={{color:'#EF4444'}}>*</span></label>
+                <input required value={suggestForm.name} onChange={e => setSuggestForm({...suggestForm, name: e.target.value})} placeholder="Ex: Peinture Acrylique 10L" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
               </div>
               <div>
                 <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Catégorie suggérée <span style={{color:'#EF4444'}}>*</span></label>
-                <input required value={suggestForm.category} onChange={e => setSuggestForm({...suggestForm, category: e.target.value})} placeholder="Ex: Céréales" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
+                <input required value={suggestForm.category} onChange={e => setSuggestForm({...suggestForm, category: e.target.value})} placeholder="Ex: Peinture" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
               </div>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Description du produit</label>
+                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Description</label>
                 <textarea value={suggestForm.description} onChange={e => setSuggestForm({...suggestForm, description: e.target.value})} rows={3} placeholder="Décrivez le produit..." style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', resize: 'none' }} />
               </div>
               <div>
