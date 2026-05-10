@@ -1,11 +1,11 @@
 {
-  "name": "AgriLien — Marketplace Agricole",
-  "short_name": "AgriLien",
-  "description": "Marketplace agricole du Sénégal. Achetez directement aux producteurs locaux.",
+  "name": "BâtiLien — Plateforme BTP",
+  "short_name": "BâtiLien",
+  "description": "Plateforme de mise en relation pour le BTP au Sénégal. Artisans, matériaux et services.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAFAF7",
-  "theme_color": "#0B6B32",
+  "background_color": "#F3F4F6",
+  "theme_color": "#7C3AED",
   "orientation": "portrait",
   "icons": [
     {
