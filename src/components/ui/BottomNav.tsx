@@ -172,6 +172,30 @@ const IconUserFilled = () => (
   </svg>
 );
 
+const IconHeartOutline = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+  </svg>
+);
+const IconHeartFilled = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </svg>
+);
+
+const IconPlusOutline = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+    <line x1="12" y1="8" x2="12" y2="16"/>
+    <line x1="8" y1="12" x2="16" y2="12"/>
+  </svg>
+);
+const IconPlusFilled = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 14h-2v-4H7v-2h4V7h2v4h4v2h-4v4z"/>
+  </svg>
+);
+
 // ── PRODUCER ICONS ──
 const IconCropOutline = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -213,10 +237,10 @@ const IconChartFilled = () => (
 );
 
 export const buyerNavItems: NavItem[] = [
-  { href: '/client', label: 'Accueil', icon: <IconHomeOutline />, activeIcon: <IconHomeFilled /> },
-  { href: '/client/recherche', label: 'Rechercher', icon: <IconSearchOutline />, activeIcon: <IconSearchFilled /> },
-  { href: '/client/carte', label: 'Carte', icon: <IconMapOutline />, activeIcon: <IconMapFilled /> },
-  { href: '/client/panier', label: 'Panier', icon: <IconCartOutline />, activeIcon: <IconCartFilled /> },
+  { href: '/client', label: 'Feed', icon: <IconHomeOutline />, activeIcon: <IconHomeFilled /> },
+  { href: '/client/recherche', label: 'Explorer', icon: <IconSearchOutline />, activeIcon: <IconSearchFilled /> },
+  { href: '/client/appels-offres', label: 'Devis', icon: <IconPlusOutline />, activeIcon: <IconPlusFilled /> },
+  { href: '/client/favoris', label: 'Activité', icon: <IconHeartOutline />, activeIcon: <IconHeartFilled /> },
   { href: '/client/profil', label: 'Profil', icon: <IconUserOutline />, activeIcon: <IconUserFilled /> },
 ];
 

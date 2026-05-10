@@ -93,6 +93,21 @@ export interface Address {
   region: string;
 }
 
+export interface Post {
+  id: string;
+  artisanId: string;
+  artisanName: string;
+  artisanAvatar: string;
+  type: 'chantier' | 'avant_apres' | 'conseil' | 'realisation';
+  images: string[]; // Si type='avant_apres', [image_avant, image_apres]
+  caption: string;
+  likes: number;
+  comments: number;
+  location: string;
+  tags: string[];
+  createdAt: string;
+}
+
 export interface Category {
   id: string;
   name: string;

@@ -3,196 +3,187 @@
 import { useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { products } from '@/data/mock-products';
-import { useAuth } from '@/contexts/AuthContext';
-import { ChevronLeft, MapPin, Star, Heart, MessageCircle, Check, Phone, ShoppingBag, X } from 'lucide-react';
+import { mockPosts } from '@/data/mock-posts';
+import { ChevronLeft, Check, Phone, Grid, ShoppingBag, Star, Shield, ArrowLeft } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 
 const producers = [
-  { id: 'artisan-1', name: 'Amadou Ba', farm: 'Ba BTP', region: 'Kolda', bio: 'Artisan polyvalent depuis 15 ans à Kolda. Spécialisé en gros œuvre, maçonnerie et rénovation. Certifié BâtiLien depuis 2020.', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=250&fit=crop', verified: true, rating: 4.7, reviewCount: 67, memberSince: '2020', specialties: ['Maçonnerie', 'Gros Œuvre', 'Rénovation'] },
-  { id: 'artisan-2', name: 'Ousmane Diallo', farm: 'Diallo Électricité', region: 'Fatick', bio: 'Électricien qualifié et plombier. Interventions rapides en région de Fatick et Kaolack. Normes NF C 15-100.', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=250&fit=crop', verified: true, rating: 4.5, reviewCount: 43, memberSince: '2021', specialties: ['Électricité', 'Plomberie'] },
-  { id: 'artisan-3', name: 'Alpha Ndiaye', farm: 'Alpha Matériaux', region: 'Thiès', bio: 'Fournisseur de matériaux de construction : ciment, fer, sable, gravier. Livraison rapide sur Dakar et Thiès.', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=600&h=250&fit=crop', verified: false, rating: 4.3, reviewCount: 28, memberSince: '2022', specialties: ['Matériaux', 'Fourniture'] },
-  { id: 'artisan-4', name: 'Mariama Sow', farm: 'Sow Déco & Peinture', region: 'Ziguinchor', bio: 'Coopérative d\'artisanes spécialisées en peinture décorative, revêtements muraux et finitions haut de gamme en Casamance.', photo: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&h=250&fit=crop', verified: true, rating: 4.8, reviewCount: 52, memberSince: '2019', specialties: ['Peinture', 'Décoration'] },
+  { id: 'artisan-1', name: 'Amadou Ba', farm: 'Ba BTP', region: 'Kolda', bio: 'Artisan polyvalent spécialisé en gros œuvre, maçonnerie et rénovation. Certifié BâtiLien. 🛠️🏗️', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=250&fit=crop', verified: true, rating: 4.7, reviewCount: 67, memberSince: '2020', specialties: ['Maçonnerie', 'Gros Œuvre', 'Rénovation'], followers: 1240, following: 45 },
+  { id: 'artisan-2', name: 'Ousmane Diallo', farm: 'Diallo Électricité', region: 'Fatick', bio: 'Électricien qualifié et plombier. Interventions rapides, normes NF C 15-100. ⚡🔧', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=250&fit=crop', verified: true, rating: 4.5, reviewCount: 43, memberSince: '2021', specialties: ['Électricité', 'Plomberie'], followers: 856, following: 12 },
+  { id: 'artisan-3', name: 'Alpha Ndiaye', farm: 'Alpha Matériaux', region: 'Thiès', bio: 'Fournisseur de matériaux de construction : ciment, fer, sable, gravier. Livraison rapide. 🚚🧱', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=600&h=250&fit=crop', verified: false, rating: 4.3, reviewCount: 28, memberSince: '2022', specialties: ['Matériaux', 'Fourniture'], followers: 320, following: 8 },
+  { id: 'artisan-4', name: 'Mariama Sow', farm: 'Sow Déco & Peinture', region: 'Ziguinchor', bio: 'Coopérative d\'artisanes spécialisées en peinture décorative et finitions haut de gamme. 🎨✨', photo: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop', cover: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&h=250&fit=crop', verified: true, rating: 4.8, reviewCount: 52, memberSince: '2019', specialties: ['Peinture', 'Décoration'], followers: 2100, following: 150 },
 ];
 
-export default function ProducerPublicPage() {
+export default function ArtisanPremiumProfilePage() {
   const router = useRouter();
   const params = useParams();
   const artisanId = params.id as string;
-  const { favorites, toggleFavorite } = useAuth();
 
-  const [showContactModal, setShowContactModal] = useState(false);
-  const [contactMsg, setContactMsg] = useState('');
-  const [contactSuccess, setContactSuccess] = useState(false);
+  const [activeTab, setActiveTab] = useState<'portfolio' | 'boutique'>('portfolio');
+  const [isFollowing, setIsFollowing] = useState(false);
 
-  const handleSendContact = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contactMsg) return;
-    setShowContactModal(false);
-    setContactSuccess(true);
-    setContactMsg('');
-    setTimeout(() => setContactSuccess(false), 3000);
-  };
+  const artisan = producers.find(p => p.id === artisanId) || producers[0];
+  const artisanProducts = products.filter(p => p.artisanId === artisan.id && p.isAvailable);
+  const artisanPosts = mockPosts.filter(p => p.artisanId === artisan.id);
 
-  const producer = producers.find(p => p.id === artisanId) || producers[0];
-  const producerProducts = products.filter(p => p.artisanId === producer.id && p.isAvailable);
-
-  const reviews = [
-    { user: 'Fatou D.', rating: 5, comment: 'Excellent travail, très professionnel !', date: 'Il y a 2j' },
-    { user: 'Moussa F.', rating: 4, comment: 'Bonne qualité de finition, chantier propre.', date: 'Il y a 1 sem.' },
-    { user: 'Awa S.', rating: 5, comment: 'Je recommande vivement cet artisan !', date: 'Il y a 2 sem.' },
+  const highlights = [
+    { label: 'Chantiers', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=100&h=100&fit=crop' },
+    { label: 'Avant/Après', image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=100&h=100&fit=crop' },
+    { label: 'Matériaux', image: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=100&h=100&fit=crop' },
   ];
 
   return (
-    <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingBottom: 100 }}>
-      {/* Cover + Back button */}
-      <div style={{ position: 'relative', height: 180 }}>
-        <img src={producer.cover} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.3), transparent)' }} />
-        <button onClick={() => router.back()} style={{ position: 'absolute', top: 16, left: 16, width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <ChevronLeft size={20} />
+    <div style={{ background: '#fff', minHeight: '100vh', paddingBottom: 100 }}>
+      {/* ═══ Header (Instagram Style) ═══ */}
+      <div style={{ position: 'sticky', top: 0, zIndex: 50, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <button onClick={() => router.back()}><ArrowLeft size={24} color="#1E3A5F" /></button>
+          <h1 style={{ fontSize: 16, fontWeight: 800, color: '#1E3A5F', display: 'flex', alignItems: 'center', gap: 6 }}>
+            {artisan.companyName || artisan.farm}
+            {artisan.verified && <Check size={14} color="#fff" style={{ background: '#3B82F6', borderRadius: '50%', padding: 2 }} />}
+          </h1>
+        </div>
+      </div>
+
+      {/* ═══ Top Info Profile ═══ */}
+      <div style={{ padding: '16px 20px 0' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+          {/* Avatar */}
+          <div style={{ position: 'relative' }}>
+            <div style={{ width: 86, height: 86, borderRadius: '50%', background: 'linear-gradient(45deg, #F59E0B, #EF4444, #8B5CF6)', padding: 3 }}>
+              <img src={artisan.photo} alt={artisan.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', border: '3px solid #fff' }} />
+            </div>
+          </div>
+          
+          {/* Stats */}
+          <div style={{ display: 'flex', gap: 24, textAlign: 'center', flex: 1, justifyContent: 'center' }}>
+            <div>
+              <p style={{ fontSize: 16, fontWeight: 800, color: '#1E3A5F' }}>{artisanPosts.length > 0 ? artisanPosts.length : 12}</p>
+              <p style={{ fontSize: 12, color: '#64748B' }}>Posts</p>
+            </div>
+            <div>
+              <p style={{ fontSize: 16, fontWeight: 800, color: '#1E3A5F' }}>{(artisan.followers + (isFollowing ? 1 : 0)).toLocaleString()}</p>
+              <p style={{ fontSize: 12, color: '#64748B' }}>Abonnés</p>
+            </div>
+            <div>
+              <p style={{ fontSize: 16, fontWeight: 800, color: '#1E3A5F' }}>{artisan.rating} ⭐</p>
+              <p style={{ fontSize: 12, color: '#64748B' }}>({artisan.reviewCount} avis)</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bio */}
+        <div>
+          <p style={{ fontSize: 14, fontWeight: 700, color: '#1E3A5F' }}>{artisan.name}</p>
+          <p style={{ fontSize: 13, color: '#64748B', marginBottom: 4 }}>📍 {artisan.region}, Sénégal</p>
+          <p style={{ fontSize: 14, color: '#1E3A5F', lineHeight: 1.4, whiteSpace: 'pre-wrap' }}>{artisan.bio}</p>
+          
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+            {artisan.specialties.map(s => (
+              <span key={s} style={{ background: '#F1F5F9', color: '#3B82F6', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>{s}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+          <button 
+            onClick={() => setIsFollowing(!isFollowing)}
+            style={{ flex: 1, padding: '8px 0', borderRadius: 8, fontSize: 14, fontWeight: 700, border: 'none', background: isFollowing ? '#E2E8F0' : '#3B82F6', color: isFollowing ? '#1E3A5F' : '#fff' }}
+          >
+            {isFollowing ? 'Abonné' : 'Suivre'}
+          </button>
+          <button style={{ flex: 1, padding: '8px 0', borderRadius: 8, fontSize: 14, fontWeight: 700, border: 'none', background: '#F1F5F9', color: '#1E3A5F' }}>
+            Contacter
+          </button>
+          <button style={{ padding: '8px 12px', borderRadius: 8, border: 'none', background: '#F1F5F9', color: '#1E3A5F', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Phone size={18} />
+          </button>
+        </div>
+
+        {/* CTA Devis */}
+        <button style={{ width: '100%', marginTop: 8, padding: '10px 0', borderRadius: 8, fontSize: 14, fontWeight: 700, border: 'none', background: 'linear-gradient(135deg, #1E3A5F, #0F172A)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+          <Shield size={16} /> Demander un Devis Officiel
         </button>
       </div>
 
-      {/* Profile card */}
-      <div style={{ padding: '0 20px', marginTop: -40, position: 'relative', zIndex: 1 }}>
-        <div className="card" style={{ padding: 20, textAlign: 'center', overflow: 'visible' }}>
-          <img src={producer.photo} alt="" style={{ width: 80, height: 80, borderRadius: '50%', objectFit: 'cover', border: '3px solid #fff', margin: '-60px auto 12px', boxShadow: 'var(--shadow-md)' }} />
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 4 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700 }}>{producer.name}</h2>
-            {producer.verified && <Check size={16} color="#fff" style={{ background: '#3B82F6', borderRadius: '50%', padding: 2 }} />}
-          </div>
-          <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 6 }}>{producer.farm}</p>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>
-            <MapPin size={13} /> {producer.region}, Sénégal
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginBottom: 16 }}>
-            <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producer.rating}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Note</p></div>
-            <div style={{ width: 1, background: 'var(--border)' }} />
-            <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producerProducts.length}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Services</p></div>
-            <div style={{ width: 1, background: 'var(--border)' }} />
-            <div><span style={{ fontSize: 18, fontWeight: 700 }}>{producer.reviewCount}</span><p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Avis</p></div>
-          </div>
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setShowContactModal(true)}>
-              {contactSuccess ? <><Check size={16} /> Envoyé</> : <><MessageCircle size={16} /> Contacter</>}
-            </button>
-            <a href={`tel:+221770000000`} className="btn btn-outline" style={{ flex: 1, textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Phone size={16} style={{ marginRight: 6 }} /> Appeler
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Bio */}
-      <div style={{ padding: '16px 20px' }}>
-        <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>À propos</h3>
-        <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{producer.bio}</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-          {producer.specialties.map(s => (
-            <span key={s} style={{ padding: '4px 12px', borderRadius: 20, background: 'var(--primary-light)', color: 'var(--primary)', fontSize: 12, fontWeight: 600 }}>{s}</span>
-          ))}
-          <span style={{ padding: '4px 12px', borderRadius: 20, background: 'var(--bg)', color: 'var(--text-secondary)', fontSize: 12 }}>Membre depuis {producer.memberSince}</span>
-        </div>
-      </div>
-
-      {/* Score de Fiabilité */}
-      <div style={{ padding: '0 20px 16px' }}>
-        <div className="card" style={{ padding: 16 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 6 }}>
-            ⭐ Score de Fiabilité
-            <span style={{ fontSize: 11, background: '#DCFCE7', color: '#16A34A', padding: '2px 8px', borderRadius: 10, fontWeight: 700 }}>
-              {Math.round((98 + producer.rating * 20 + 95 + 97) / 4)}%
-            </span>
-          </h3>
-          {[
-            { label: 'Respect des délais', value: 98, color: '#16A34A' },
-            { label: 'Qualité des prestations', value: Math.round(producer.rating * 20), color: '#3B82F6' },
-            { label: 'Résolution de litiges', value: 95, color: '#8B5CF6' },
-            { label: 'Satisfaction client', value: 97, color: '#F59E0B' },
-          ].map((metric) => (
-            <div key={metric.label} style={{ marginBottom: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 4 }}>
-                <span style={{ color: 'var(--text-secondary)' }}>{metric.label}</span>
-                <span style={{ fontWeight: 700, color: metric.color }}>{metric.value}%</span>
-              </div>
-              <div style={{ height: 6, background: 'var(--bg)', borderRadius: 3, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${metric.value}%`, background: metric.color, borderRadius: 3, transition: 'width 1s ease' }} />
-              </div>
+      {/* ═══ Highlights (Stories) ═══ */}
+      <div style={{ padding: '20px 20px 10px', overflowX: 'auto', display: 'flex', gap: 16, scrollbarWidth: 'none' }}>
+        {highlights.map((h, i) => (
+          <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            <div style={{ width: 60, height: 60, borderRadius: '50%', padding: 2, border: '1px solid #CBD5E1' }}>
+              <img src={h.image} alt={h.label} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', border: '2px solid #fff' }} />
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Produits */}
-      <div style={{ padding: '0 20px 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700 }}>Ses services ({producerProducts.length})</h3>
-        </div>
-        <div className="product-grid">
-          {producerProducts.map(product => (
-            <div key={product.id} className="product-card" onClick={() => router.push(`/client/produit/${product.id}`)} style={{ cursor: 'pointer' }}>
-              <div className="product-card-image">
-                <img src={product.images[0]} alt={product.name} />
-                {product.discount && <span style={{ position: 'absolute', top: 8, left: 8, background: '#EF4444', color: '#fff', padding: '2px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700 }}>-{product.discount}%</span>}
-                <button className="product-card-fav" onClick={e => { e.stopPropagation(); toggleFavorite(product.id); }}>
-                  <Heart size={14} fill={favorites.includes(product.id) ? '#EF4444' : 'none'} color={favorites.includes(product.id) ? '#EF4444' : '#6B7280'} />
-                </button>
-              </div>
-              <div className="product-card-body">
-                <p className="product-card-name">{product.name}</p>
-                <p className="product-card-price">{formatPrice(product.price)} / {product.unit}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Avis */}
-      <div style={{ padding: '0 20px 20px' }}>
-        <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>Avis clients</h3>
-        {reviews.map((r, i) => (
-          <div key={i} className="card" style={{ padding: 14, marginBottom: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontWeight: 600, fontSize: 14 }}>{r.user}</span>
-              <span style={{ fontSize: 12, color: 'var(--text-light)' }}>{r.date}</span>
-            </div>
-            <div style={{ display: 'flex', gap: 2, marginBottom: 6 }}>
-              {[1, 2, 3, 4, 5].map(j => <Star key={j} size={12} fill={j <= r.rating ? '#FBBF24' : 'none'} color="#FBBF24" />)}
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{r.comment}</p>
+            <span style={{ fontSize: 11, color: '#1E3A5F', fontWeight: 600 }}>{h.label}</span>
           </div>
         ))}
       </div>
-      
-      {/* Modal Contact */}
-      {showContactModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'flex-end' }} onClick={() => setShowContactModal(false)}>
-          <div style={{ background: 'var(--surface)', width: '100%', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))' }} onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 700 }}>Contacter {producer.name}</h2>
-              <button onClick={() => setShowContactModal(false)} style={{ background: 'var(--bg)', width: 32, height: 32, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <X size={20} />
-              </button>
-            </div>
-            
-            <form onSubmit={handleSendContact}>
-              <div style={{ marginBottom: 24 }}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Votre message</label>
-                <textarea
-                  value={contactMsg}
-                  onChange={e => setContactMsg(e.target.value)}
-                  placeholder="Bonjour, je suis intéressé par vos services..."
-                  style={{ width: '100%', padding: '14px 16px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 14, minHeight: 120, resize: 'none', fontFamily: 'inherit' }}
-                  required
-                />
-              </div>
-              <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-                Envoyer le message
-              </button>
-            </form>
+
+      {/* ═══ Tabs ═══ */}
+      <div style={{ display: 'flex', borderBottom: '1px solid rgba(0,0,0,0.05)', marginTop: 10 }}>
+        <button 
+          onClick={() => setActiveTab('portfolio')}
+          style={{ flex: 1, padding: '12px 0', display: 'flex', justifyContent: 'center', borderBottom: activeTab === 'portfolio' ? '2px solid #1E3A5F' : '2px solid transparent', color: activeTab === 'portfolio' ? '#1E3A5F' : '#94A3B8' }}
+        >
+          <Grid size={24} />
+        </button>
+        <button 
+          onClick={() => setActiveTab('boutique')}
+          style={{ flex: 1, padding: '12px 0', display: 'flex', justifyContent: 'center', borderBottom: activeTab === 'boutique' ? '2px solid #1E3A5F' : '2px solid transparent', color: activeTab === 'boutique' ? '#1E3A5F' : '#94A3B8' }}
+        >
+          <ShoppingBag size={24} />
+        </button>
+      </div>
+
+      {/* ═══ Tab Content ═══ */}
+      <div style={{ minHeight: 300 }}>
+        {activeTab === 'portfolio' && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
+            {/* Si l'artisan a des posts dans le mock, on les affiche, sinon placeholders */}
+            {artisanPosts.length > 0 ? (
+              artisanPosts.map(post => (
+                <div key={post.id} style={{ aspectRatio: '1/1', background: '#E2E8F0', position: 'relative' }}>
+                  <img src={post.images[0]} alt="Post" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {post.images.length > 1 && <div style={{ position: 'absolute', top: 4, right: 4, background: 'rgba(0,0,0,0.5)', padding: 4, borderRadius: 4 }}><Grid size={12} color="#fff" /></div>}
+                </div>
+              ))
+            ) : (
+              // Placeholders
+              [1,2,3,4,5,6].map(i => (
+                <div key={i} style={{ aspectRatio: '1/1', background: '#F1F5F9' }}>
+                  <img src={`https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&h=300&fit=crop&sig=${i}`} alt="Post" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </div>
+              ))
+            )}
           </div>
-        </div>
-      )}
+        )}
+
+        {activeTab === 'boutique' && (
+          <div style={{ padding: 16 }}>
+            {artisanProducts.length > 0 ? (
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                {artisanProducts.map(product => (
+                  <div key={product.id} onClick={() => router.push(`/client/produit/${product.id}`)} style={{ border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
+                    <div style={{ aspectRatio: '1/1', background: '#F1F5F9' }}>
+                      <img src={product.images[0]} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <div style={{ padding: 10 }}>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: '#1E3A5F', marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name}</p>
+                      <p style={{ fontSize: 14, fontWeight: 800, color: '#3B82F6' }}>{formatPrice(product.price)}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+                <ShoppingBag size={48} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
+                <p>Cet artisan n'a pas encore de produits ou services en vente directe.</p>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
     </div>
   );
 }
