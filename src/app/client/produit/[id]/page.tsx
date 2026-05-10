@@ -105,8 +105,8 @@ export default function ProductDetailPage() {
           <span className="badge" style={{ background: product.isPreorder ? '#F3E8FF' : product.isAvailable ? '#F0FDF4' : '#FEF2F2', color: product.isPreorder ? '#7C3AED' : product.isAvailable ? '#22C55E' : '#EF4444' }}>
             {product.isPreorder ? 'Pré-commande B2B' : product.isAvailable ? '✓ Disponible' : '✗ Indisponible'}
           </span>
-          {product.isPreorder && product.harvestDate ? (
-            <span className="badge" style={{ background: '#FFFBEB', color: '#D97706' }}>Récolte: {new Date(product.harvestDate).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'})}</span>
+          {product.isPreorder && product.availabilityDate ? (
+            <span className="badge" style={{ background: '#FFFBEB', color: '#D97706' }}>Récolte: {new Date(product.availabilityDate).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'})}</span>
           ) : (
             <span className="badge" style={{ background: '#EAF7EF', color: '#0B6B32' }}>Stock: {product.stock} {product.unit}</span>
           )}
@@ -155,7 +155,7 @@ export default function ProductDetailPage() {
               <div style={{ position: 'relative' }}>
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face"
-                  alt={product.producerName}
+                  alt={product.artisanName}
                   style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--surface)', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}
                 />
                 <div style={{ position: 'absolute', bottom: -2, right: -2, width: 20, height: 20, borderRadius: '50%', background: '#22C55E', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid var(--surface)' }}>
@@ -163,8 +163,8 @@ export default function ProductDetailPage() {
                 </div>
               </div>
               <div style={{ flex: 1 }}>
-                <p style={{ fontWeight: 700, fontSize: 16 }}>{product.producerName}</p>
-                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{product.farmName}</p>
+                <p style={{ fontWeight: 700, fontSize: 16 }}>{product.artisanName}</p>
+                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{product.companyName}</p>
               </div>
             </div>
             <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
@@ -176,10 +176,10 @@ export default function ProductDetailPage() {
               <span style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={12} /> {product.city}</span>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button className="btn btn-outline btn-sm" style={{ flex: 1, fontSize: 12 }} onClick={() => showToast('💬 Messagerie avec ' + product.producerName + ' bientôt disponible')}>
+              <button className="btn btn-outline btn-sm" style={{ flex: 1, fontSize: 12 }} onClick={() => showToast('💬 Messagerie avec ' + product.artisanName + ' bientôt disponible')}>
                 <MessageCircle size={14} style={{ marginRight: 4 }} /> Contacter
               </button>
-              <button className="btn btn-primary btn-sm" style={{ flex: 1, fontSize: 12 }} onClick={() => router.push(`/client/artisan/${product.producerId}`)}>
+              <button className="btn btn-primary btn-sm" style={{ flex: 1, fontSize: 12 }} onClick={() => router.push(`/client/artisan/${product.artisanId}`)}>
                 Voir le profil
               </button>
             </div>

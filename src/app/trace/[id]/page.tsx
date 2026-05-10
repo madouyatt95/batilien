@@ -80,7 +80,7 @@ export default function TraceabilityPage() {
             <img src={producerUser.photo} alt={producerUser.name} style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover', border: '2px solid #10B981' }} />
             <div>
               <p style={{ fontWeight: 700, fontSize: 16 }}>{producerUser.name}</p>
-              <p style={{ fontSize: 13, color: '#94A3B8' }}>{producerUser.farmName}</p>
+              <p style={{ fontSize: 13, color: '#94A3B8' }}>{producerUser.companyName}</p>
             </div>
           </div>
           <div style={{ marginTop: 20, padding: 12, background: 'rgba(16, 185, 129, 0.1)', borderRadius: 12, border: '1px solid rgba(16, 185, 129, 0.2)' }}>

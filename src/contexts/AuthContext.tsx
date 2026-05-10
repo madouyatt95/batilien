@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { User, UserRole, CartItem, Product, ProducerRequest } from '@/types';
+import { User, UserRole, CartItem, Product, ArtisanRequest } from '@/types';
 import { buyerUser, buyerProUser, producerUser, adminUser, demoAccounts } from '@/data/mock-users';
 
 interface AuthContextType {
@@ -20,9 +20,9 @@ interface AuthContextType {
   cartItemCount: number;
   favorites: string[];
   toggleFavorite: (productId: string) => void;
-  producerRequests: ProducerRequest[];
-  submitProducerRequest: (data: Omit<ProducerRequest, 'id' | 'status' | 'createdAt'>) => void;
-  approveProducerRequest: (requestId: string) => void;
+  artisanRequests: ArtisanRequest[];
+  submitArtisanRequest: (data: Omit<ArtisanRequest, 'id' | 'status' | 'createdAt'>) => void;
+  approveArtisanRequest: (requestId: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [producerRequests, setProducerRequests] = useState<ProducerRequest[]>([]);
+  const [artisanRequests, setArtisanRequests] = useState<ArtisanRequest[]>([]);
 
   useEffect(() => {
     const stored = localStorage.getItem('batilien_user');
@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const storedReqs = localStorage.getItem('batilien_artisan_reqs');
     if (storedReqs) {
-      try { setProducerRequests(JSON.parse(storedReqs)); } catch { /* ignore */ }
+      try { setArtisanRequests(JSON.parse(storedReqs)); } catch { /* ignore */ }
     }
 
     // Register Service Worker for Offline-First PWA
@@ -76,8 +76,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [favorites]);
 
   useEffect(() => {
-    localStorage.setItem('batilien_artisan_reqs', JSON.stringify(producerRequests));
-  }, [producerRequests]);
+    localStorage.setItem('batilien_artisan_reqs', JSON.stringify(artisanRequests));
+  }, [artisanRequests]);
 
   const login = useCallback(async (email: string, _password: string): Promise<boolean> => {
     if (email === demoAccounts.acheteur.email) {
@@ -167,23 +167,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
-  const submitProducerRequest = useCallback((data: Omit<ProducerRequest, 'id' | 'status' | 'createdAt'>) => {
-    const newReq: ProducerRequest = {
+  const submitArtisanRequest = useCallback((data: Omit<ArtisanRequest, 'id' | 'status' | 'createdAt'>) => {
+    const newReq: ArtisanRequest = {
       ...data,
       id: `req-${Date.now()}`,
       status: 'en_attente',
       createdAt: new Date().toISOString()
     };
-    setProducerRequests(prev => [...prev, newReq]);
+    setArtisanRequests(prev => [...prev, newReq]);
   }, []);
 
-  const approveProducerRequest = useCallback((requestId: string) => {
-    setProducerRequests(prev => prev.map(req => req.id === requestId ? { ...req, status: 'approuve' } : req));
-    const req = producerRequests.find(r => r.id === requestId);
+  const approveArtisanRequest = useCallback((requestId: string) => {
+    setArtisanRequests(prev => prev.map(req => req.id === requestId ? { ...req, status: 'approuve' } : req));
+    const req = artisanRequests.find(r => r.id === requestId);
     if (req && user && user.id === req.userId) {
       setUser({ ...user, id: `artisan-${user.id}` });
     }
-  }, [producerRequests, user]);
+  }, [artisanRequests, user]);
 
   return (
     <AuthContext.Provider value={{
@@ -192,7 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       cart, addToCart, removeFromCart, updateCartQuantity, clearCart,
       cartTotal, cartItemCount,
       favorites, toggleFavorite,
-      producerRequests, submitProducerRequest, approveProducerRequest
+      artisanRequests, submitArtisanRequest, approveArtisanRequest
     }}>
       {children}
     </AuthContext.Provider>

@@ -9,20 +9,20 @@ import LocationAutocomplete from '@/components/ui/LocationAutocomplete';
 import LeafletMap from '@/components/ui/LeafletMap';
 
 const regions = [
-  { id: 'dakar', name: 'Dakar', lat: 14.6928, lng: -17.4467, producers: 12, products: 45, specialties: ['Maraîchage', 'Transformation'] },
-  { id: 'thies', name: 'Thiès', lat: 14.7928, lng: -16.9260, producers: 18, products: 62, specialties: ['Oignons', 'Tubercules'] },
-  { id: 'saint-louis', name: 'Saint-Louis', lat: 16.0333, lng: -16.5000, producers: 8, products: 30, specialties: ['Riz', 'Tomates', 'Chou'] },
-  { id: 'fatick', name: 'Fatick', lat: 14.3581, lng: -16.4056, producers: 10, products: 35, specialties: ['Riz', 'Céréales'] },
-  { id: 'kaolack', name: 'Kaolack', lat: 14.1667, lng: -16.0667, producers: 15, products: 50, specialties: ['Mil', 'Arachide'] },
-  { id: 'kolda', name: 'Kolda', lat: 12.8833, lng: -14.9500, producers: 22, products: 78, specialties: ['Mangues', 'Fruits', 'Lait'] },
-  { id: 'ziguinchor', name: 'Ziguinchor', lat: 12.5833, lng: -16.2667, producers: 14, products: 42, specialties: ['Miel', 'Volaille', 'Fruits'] },
-  { id: 'tambacounda', name: 'Tamba', lat: 13.7667, lng: -13.6667, producers: 6, products: 20, specialties: ['Bétail', 'Céréales'] },
-  { id: 'kedougou', name: 'Kédougou', lat: 12.5500, lng: -12.1833, producers: 4, products: 12, specialties: ['Fruits sauvages'] },
-  { id: 'matam', name: 'Matam', lat: 15.6500, lng: -13.2500, producers: 7, products: 25, specialties: ['Riz', 'Bétail'] },
-  { id: 'louga', name: 'Louga', lat: 15.6167, lng: -16.2167, producers: 9, products: 28, specialties: ['Arachide', 'Bétail'] },
-  { id: 'diourbel', name: 'Diourbel', lat: 14.6500, lng: -16.2333, producers: 11, products: 38, specialties: ['Arachide', 'Mil'] },
-  { id: 'kaffrine', name: 'Kaffrine', lat: 14.1167, lng: -15.5500, producers: 8, products: 22, specialties: ['Céréales', 'Coton'] },
-  { id: 'sedhiou', name: 'Sédhiou', lat: 12.7000, lng: -15.5500, producers: 5, products: 15, specialties: ['Anacarde', 'Fruits'] },
+  { id: 'dakar', name: 'Dakar', lat: 14.6928, lng: -17.4467, producers: 12, products: 45, metiers: ['Maraîchage', 'Transformation'] },
+  { id: 'thies', name: 'Thiès', lat: 14.7928, lng: -16.9260, producers: 18, products: 62, metiers: ['Oignons', 'Tubercules'] },
+  { id: 'saint-louis', name: 'Saint-Louis', lat: 16.0333, lng: -16.5000, producers: 8, products: 30, metiers: ['Riz', 'Tomates', 'Chou'] },
+  { id: 'fatick', name: 'Fatick', lat: 14.3581, lng: -16.4056, producers: 10, products: 35, metiers: ['Riz', 'Céréales'] },
+  { id: 'kaolack', name: 'Kaolack', lat: 14.1667, lng: -16.0667, producers: 15, products: 50, metiers: ['Mil', 'Arachide'] },
+  { id: 'kolda', name: 'Kolda', lat: 12.8833, lng: -14.9500, producers: 22, products: 78, metiers: ['Mangues', 'Fruits', 'Lait'] },
+  { id: 'ziguinchor', name: 'Ziguinchor', lat: 12.5833, lng: -16.2667, producers: 14, products: 42, metiers: ['Miel', 'Volaille', 'Fruits'] },
+  { id: 'tambacounda', name: 'Tamba', lat: 13.7667, lng: -13.6667, producers: 6, products: 20, metiers: ['Bétail', 'Céréales'] },
+  { id: 'kedougou', name: 'Kédougou', lat: 12.5500, lng: -12.1833, producers: 4, products: 12, metiers: ['Fruits sauvages'] },
+  { id: 'matam', name: 'Matam', lat: 15.6500, lng: -13.2500, producers: 7, products: 25, metiers: ['Riz', 'Bétail'] },
+  { id: 'louga', name: 'Louga', lat: 15.6167, lng: -16.2167, producers: 9, products: 28, metiers: ['Arachide', 'Bétail'] },
+  { id: 'diourbel', name: 'Diourbel', lat: 14.6500, lng: -16.2333, producers: 11, products: 38, metiers: ['Arachide', 'Mil'] },
+  { id: 'kaffrine', name: 'Kaffrine', lat: 14.1167, lng: -15.5500, producers: 8, products: 22, metiers: ['Céréales', 'Coton'] },
+  { id: 'sedhiou', name: 'Sédhiou', lat: 12.7000, lng: -15.5500, producers: 5, products: 15, metiers: ['Anacarde', 'Fruits'] },
 ];
 
 
@@ -170,7 +170,7 @@ export default function CartePage() {
           <div style={{ padding: '0 20px', marginBottom: 16, height: 400 }}>
             <div style={{ borderRadius: 20, overflow: 'hidden', border: '2px solid var(--border)', height: '100%', position: 'relative', zIndex: 10 }}>
               <LeafletMap 
-                markers={regions.map(r => ({ id: r.id, name: r.name, lat: r.lat, lng: r.lng, producers: r.producers, specialties: r.specialties }))} 
+                markers={regions.map(r => ({ id: r.id, name: r.name, lat: r.lat, lng: r.lng, producers: r.producers, metiers: r.metiers }))} 
                 onMarkerClick={(m) => {
                   const reg = regions.find(r => r.id === m.id);
                   if (reg) { setSelected(reg); setSelectedProducer(null); }
@@ -197,7 +197,7 @@ export default function CartePage() {
                     <MapPin size={11} style={{ display: 'inline' }} /> {selectedProducer.city}, {selectedProducer.region}
                   </p>
                   <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>
-                    🌾 {selectedProducer.farmName} · {selectedProducer.farmSize}
+                    🌾 {selectedProducer.companyName} · {selectedProducer.experience}
                   </p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 8 }}>
                     <Star size={13} color="#FBBF24" fill="#FBBF24" />
@@ -205,7 +205,7 @@ export default function CartePage() {
                     <span style={{ fontSize: 11, color: 'var(--text-light)' }}>({selectedProducer.reviewCount} avis)</span>
                   </div>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
-                    {selectedProducer.specialties.map(s => (
+                    {selectedProducer.metiers.map(s => (
                       <span key={s} style={{ padding: '3px 8px', borderRadius: 10, background: 'var(--primary-light)', color: 'var(--primary)', fontSize: 11, fontWeight: 600 }}>{s}</span>
                     ))}
                   </div>
@@ -240,7 +240,7 @@ export default function CartePage() {
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 14 }}>
-                {selected.specialties.map(s => (
+                {selected.metiers.map(s => (
                   <span key={s} style={{ padding: '4px 10px', borderRadius: 12, background: 'var(--primary-light)', color: 'var(--primary)', fontSize: 11, fontWeight: 600 }}>{s}</span>
                 ))}
               </div>
@@ -255,7 +255,7 @@ export default function CartePage() {
                       <img src={p.photo} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover' }} />
                       <div style={{ flex: 1, textAlign: 'left' }}>
                         <p style={{ fontSize: 13, fontWeight: 600 }}>{p.name}</p>
-                        <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{p.farmName} · {p.specialties.slice(0, 2).join(', ')}</p>
+                        <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{p.companyName} · {p.metiers.slice(0, 2).join(', ')}</p>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                         <Star size={11} color="#FBBF24" fill="#FBBF24" />
@@ -288,9 +288,9 @@ export default function CartePage() {
                   {p.isVerified && <ShieldCheck size={14} color="#22C55E" />}
                 </div>
                 <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 2 }}>
-                  <MapPin size={11} style={{ display: 'inline' }} /> {p.city} · {p.farmName}
+                  <MapPin size={11} style={{ display: 'inline' }} /> {p.city} · {p.companyName}
                 </p>
-                <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{p.farmSize} · {p.specialties.slice(0, 3).join(', ')}</p>
+                <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{p.experience} · {p.metiers.slice(0, 3).join(', ')}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   <Star size={12} color="#FBBF24" fill="#FBBF24" />
                   <span style={{ fontSize: 13, fontWeight: 600 }}>{p.rating}</span>
@@ -314,7 +314,7 @@ export default function CartePage() {
               </div>
               <div style={{ flex: 1 }}>
                 <p style={{ fontWeight: 600, fontSize: 14 }}>{r.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{r.producers} producteurs · {r.specialties.slice(0, 2).join(', ')}</p>
+                <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{r.producers} producteurs · {r.metiers.slice(0, 2).join(', ')}</p>
               </div>
               <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--primary)' }}>{r.products}</span>
             </button>

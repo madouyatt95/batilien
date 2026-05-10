@@ -17,7 +17,7 @@ const producers = [
 export default function ProducerPublicPage() {
   const router = useRouter();
   const params = useParams();
-  const producerId = params.id as string;
+  const artisanId = params.id as string;
   const { favorites, toggleFavorite } = useAuth();
 
   const [showContactModal, setShowContactModal] = useState(false);
@@ -33,8 +33,8 @@ export default function ProducerPublicPage() {
     setTimeout(() => setContactSuccess(false), 3000);
   };
 
-  const producer = producers.find(p => p.id === producerId) || producers[0];
-  const producerProducts = products.filter(p => p.producerId === producer.id && p.isAvailable);
+  const producer = producers.find(p => p.id === artisanId) || producers[0];
+  const producerProducts = products.filter(p => p.artisanId === producer.id && p.isAvailable);
 
   const reviews = [
     { user: 'Fatou D.', rating: 5, comment: 'Excellents produits, toujours frais !', date: 'Il y a 2j' },

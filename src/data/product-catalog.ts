@@ -66,7 +66,7 @@ export const productCatalog = [
 ];
 
 // Spécialisations métier BTP
-export const specialties = [
+export const metiers = [
   'Maçonnerie',
   'Gros Œuvre',
   'Plomberie',

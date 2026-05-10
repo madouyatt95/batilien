@@ -10,7 +10,7 @@ import { Product } from '@/types';
 
 export default function MesProduitsPage() {
   const [tab, setTab] = useState('tous');
-  const myProducts = products.filter(p => p.producerId === 'producer-1');
+  const myProducts = products.filter(p => p.artisanId === 'producer-1');
   const tabs = [
     { id: 'tous', label: `Tous (${myProducts.length})` },
     { id: 'en_vente', label: `En vente (${myProducts.filter(p => p.status === 'en_vente').length})` },
@@ -145,10 +145,10 @@ export default function MesProduitsPage() {
       const newProduct: Product = {
         id: `prod-${Date.now()}`,
         name: formData.name + (formData.quality === 'Bio' ? ' (Bio)' : ''),
-        producerId: 'producer-1',
-        producerName: 'Amadou Ba',
+        artisanId: 'producer-1',
+        artisanName: 'Amadou Ba',
         region: 'Kolda',
-        farmName: 'Ferme Ba',
+        companyName: 'Ferme Ba',
         city: 'Kolda',
         price: Number(formData.price),
         currency: 'FCFA',

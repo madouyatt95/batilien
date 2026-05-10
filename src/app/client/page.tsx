@@ -82,7 +82,7 @@ export default function ClientHomePage() {
     if (!searchQuery.trim() || searchQuery.length < 2) return [];
     const q = searchQuery.toLowerCase();
     const matchedProducts = products
-      .filter(p => p.name.toLowerCase().includes(q) || p.producerName.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      .filter(p => p.name.toLowerCase().includes(q) || p.artisanName.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
       .slice(0, 5)
       .map(p => ({ type: 'product' as const, id: p.id, label: p.name, sub: `${formatPrice(p.price)} / ${p.unit} — ${p.city}`, image: p.images[0] }));
     const matchedCats = categories
@@ -298,7 +298,7 @@ export default function ClientHomePage() {
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 8 }}>
                 <div>
                   <h2>{hp.name}</h2>
-                  <p>Par {hp.farmName}</p>
+                  <p>Par {hp.companyName}</p>
                 </div>
                 <div style={{ background: 'var(--primary)', padding: '6px 12px', borderRadius: 20, color: '#fff', fontWeight: 700, fontSize: 13, alignSelf: 'center' }}>
                   {formatPrice(hp.price)}

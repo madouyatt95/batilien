@@ -142,7 +142,7 @@ export default function CheckoutPage() {
 
           {/* ═══ SPLIT LIVRAISON INTELLIGENT ═══ */}
           {(() => {
-            const producers = [...new Set(cart.map(item => item.product.producerName))];
+            const producers = [...new Set(cart.map(item => item.product.artisanName))];
             if (producers.length > 1) {
               const savings = Math.round(deliveryFee * 0.3);
               return (
@@ -156,7 +156,7 @@ export default function CheckoutPage() {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
                     {producers.map((producer, i) => {
-                      const producerItems = cart.filter(item => item.product.producerName === producer);
+                      const producerItems = cart.filter(item => item.product.artisanName === producer);
                       return (
                         <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--surface)', borderRadius: 8 }}>
                           <div>

@@ -1,4 +1,4 @@
-import { BuyerProfile, ProducerProfile, AdminProfile } from '@/types';
+import { BuyerProfile, ArtisanProfile, AdminProfile } from '@/types';
 
 export const demoAccounts = {
   acheteur: {
@@ -68,7 +68,7 @@ export const buyerProUser: BuyerProfile = {
   favorites: ['prod-1', 'prod-2', 'prod-5'],
 };
 
-export const producerUser: ProducerProfile = {
+export const producerUser: ArtisanProfile = {
   id: 'artisan-1',
   name: 'Moussa Diagne',
   firstName: 'Moussa',
@@ -81,9 +81,9 @@ export const producerUser: ProducerProfile = {
   lat: 14.7167,
   lng: -17.4677,
   createdAt: '2023-03-01',
-  farmName: 'Dépôt Diagne & Fils',
-  farmSize: '15 ans d\'expérience',
-  specialties: ['Maçonnerie', 'Gros Œuvre', 'Vente Matériaux'],
+  companyName: 'Dépôt Diagne & Fils',
+  experience: '15 ans d\'expérience',
+  metiers: ['Maçonnerie', 'Gros Œuvre', 'Vente Matériaux'],
   isVerified: true,
   rating: 4.8,
   reviewCount: 156,
@@ -105,7 +105,7 @@ export const adminUser: AdminProfile = {
   isSuperAdmin: true,
 };
 
-export const allProducers: ProducerProfile[] = [
+export const allProducers: ArtisanProfile[] = [
   producerUser,
   {
     id: 'artisan-2',
@@ -120,9 +120,9 @@ export const allProducers: ProducerProfile[] = [
     lat: 14.7910,
     lng: -16.9359,
     createdAt: '2023-06-15',
-    farmName: 'Quincaillerie Fall',
-    farmSize: '20 ans d\'expérience',
-    specialties: ['Plomberie', 'Carrelage', 'Vente Matériaux'],
+    companyName: 'Quincaillerie Fall',
+    experience: '20 ans d\'expérience',
+    metiers: ['Plomberie', 'Carrelage', 'Vente Matériaux'],
     isVerified: true,
     rating: 4.6,
     reviewCount: 98,
@@ -142,9 +142,9 @@ export const allProducers: ProducerProfile[] = [
     lat: 16.0326,
     lng: -16.4818,
     createdAt: '2023-09-01',
-    farmName: 'Matériaux Ndiaye',
-    farmSize: '12 ans d\'expérience',
-    specialties: ['Peinture', 'Décoration', 'Électricité'],
+    companyName: 'Matériaux Ndiaye',
+    experience: '12 ans d\'expérience',
+    metiers: ['Peinture', 'Décoration', 'Électricité'],
     isVerified: true,
     rating: 4.7,
     reviewCount: 72,
@@ -164,9 +164,9 @@ export const allProducers: ProducerProfile[] = [
     lat: 12.5681,
     lng: -16.2719,
     createdAt: '2024-01-10',
-    farmName: 'Menuiserie Sow',
-    farmSize: '8 ans d\'expérience',
-    specialties: ['Menuiserie Bois', 'Menuiserie Aluminium', 'Charpente'],
+    companyName: 'Menuiserie Sow',
+    experience: '8 ans d\'expérience',
+    metiers: ['Menuiserie Bois', 'Menuiserie Aluminium', 'Charpente'],
     isVerified: false,
     rating: 4.4,
     reviewCount: 35,

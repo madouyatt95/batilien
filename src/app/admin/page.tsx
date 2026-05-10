@@ -6,12 +6,12 @@ import { Users, Tractor, ShoppingBag, TrendingUp, TrendingDown, DollarSign, Perc
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function AdminDashboard() {
-  const { producerRequests, approveProducerRequest } = useAuth();
+  const { artisanRequests, approveArtisanRequest } = useAuth();
   const stats = adminStats;
 
   const kpis = [
     { label: 'Utilisateurs totaux', value: stats.totalUsers.toLocaleString(), growth: 18, icon: <Users size={20} />, bg: '#EAF7EF', color: '#0B6B32' },
-    { label: 'Producteurs', value: stats.totalProducers.toLocaleString(), growth: 15, icon: <Tractor size={20} />, bg: '#FFF7ED', color: '#F97316' },
+    { label: 'Producteurs', value: stats.totalArtisans.toLocaleString(), growth: 15, icon: <Tractor size={20} />, bg: '#FFF7ED', color: '#F97316' },
     { label: 'Acheteurs', value: stats.totalBuyers.toLocaleString(), growth: 21, icon: <Users size={20} />, bg: '#EFF6FF', color: '#3B82F6' },
     { label: 'Commandes totales', value: stats.totalOrders.toLocaleString(), growth: 22, icon: <ShoppingBag size={20} />, bg: '#F0FDF4', color: '#22C55E' },
     { label: 'Ventes totales', value: formatPrice(stats.totalSales), growth: 25, icon: <DollarSign size={20} />, bg: '#EAF7EF', color: '#0B6B32' },
@@ -173,25 +173,25 @@ export default function AdminDashboard() {
       </div>
 
       {/* Producer Requests Row */}
-      {producerRequests.filter(r => r.status === 'en_attente').length > 0 && (
+      {artisanRequests.filter(r => r.status === 'en_attente').length > 0 && (
         <div className="card card-padded" style={{ marginBottom: 28, background: '#F8FAFC', border: '1px solid #E2E8F0' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
             <h3 style={{ fontSize: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <Tractor size={18} color="var(--primary)" /> Demandes d'inscription Producteurs
-              <span style={{ background: '#EF4444', color: '#fff', fontSize: 11, padding: '2px 8px', borderRadius: 10 }}>{producerRequests.filter(r => r.status === 'en_attente').length} en attente</span>
+              <span style={{ background: '#EF4444', color: '#fff', fontSize: 11, padding: '2px 8px', borderRadius: 10 }}>{artisanRequests.filter(r => r.status === 'en_attente').length} en attente</span>
             </h3>
           </div>
           <table className="data-table" style={{ width: '100%', background: '#fff', borderRadius: 8, overflow: 'hidden' }}>
             <thead><tr><th>Demandeur</th><th>Exploitation</th><th>Région</th><th>Spécialités</th><th>Action</th></tr></thead>
             <tbody>
-              {producerRequests.filter(r => r.status === 'en_attente').map(req => (
+              {artisanRequests.filter(r => r.status === 'en_attente').map(req => (
                 <tr key={req.id}>
                   <td style={{ fontWeight: 600 }}>{req.userName}</td>
-                  <td>{req.farmName}</td>
+                  <td>{req.companyName}</td>
                   <td>{req.region}</td>
-                  <td>{req.specialties}</td>
+                  <td>{req.metiers}</td>
                   <td>
-                    <button onClick={() => approveProducerRequest(req.id)} className="btn btn-primary btn-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px' }}>
+                    <button onClick={() => approveArtisanRequest(req.id)} className="btn btn-primary btn-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px' }}>
                       <CheckCircle size={14} /> Approuver
                     </button>
                   </td>

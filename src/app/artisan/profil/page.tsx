@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { producerUser } from '@/data/mock-users';
-import { specialties as SPECIALTIES_LIST } from '@/data/product-catalog';
+import { metiers as SPECIALTIES_LIST } from '@/data/product-catalog';
 import { Star, ShieldCheck, MapPin, ChevronRight, ChevronLeft, CreditCard, Truck, Lock, Settings, HelpCircle, LogOut, Edit, Bell, MessageCircle, BarChart3, Package, RefreshCw, Send, Mic, Square, Play, Pause, Upload, Clock } from 'lucide-react';
 
 type Panel = null | 'infos' | 'paiement' | 'adresses' | 'securite' | 'notifs' | 'messages' | 'verification' | 'parametres' | 'aide';
@@ -25,10 +25,10 @@ function ProducteurProfilContent() {
   const [formData, setFormData] = useState({
     name: producer.name, email: 'amadou@batilien.sn',
     phone: '+221 77 234 56 78', address: `${producer.city}, Sénégal`,
-    farmSize: producer.farmSize, specialties: producer.specialties.join(', '),
+    experience: producer.experience, metiers: producer.metiers.join(', '),
   });
-  const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>(producer.specialties.filter(s => !SPECIALTIES_LIST.includes(s)));
-  const [specializations, setSpecializations] = useState<string[]>(producer.specialties.filter(s => SPECIALTIES_LIST.includes(s)));
+  const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>(producer.metiers.filter(s => !SPECIALTIES_LIST.includes(s)));
+  const [specializations, setSpecializations] = useState<string[]>(producer.metiers.filter(s => SPECIALTIES_LIST.includes(s)));
   const [notifSettings, setNotifSettings] = useState({ orders: true, promos: true, messages: true, newsletter: false });
   const [savedMsg, setSavedMsg] = useState('');
   const [toast, setToast] = useState<string | null>(null);
@@ -51,7 +51,7 @@ function ProducteurProfilContent() {
       { label: 'Email', key: 'email' as const },
       { label: 'Téléphone', key: 'phone' as const },
       { label: 'Adresse', key: 'address' as const },
-      { label: 'Taille exploitation', key: 'farmSize' as const },
+      { label: 'Taille exploitation', key: 'experience' as const },
     ];
     const toggleSpec = (s: string) => setSelectedSpecialties(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
     return (
@@ -190,7 +190,7 @@ function ProducteurProfilContent() {
   // ═══ PANEL: Adresses ═══
   if (panel === 'adresses') {
     const [addrs, setAddrs] = useState([
-      { id: 1, label: '🌾 Exploitation', detail: `${producer.city}, Sénégal — ${producer.farmSize}`, isDefault: true },
+      { id: 1, label: '🌾 Exploitation', detail: `${producer.city}, Sénégal — ${producer.experience}`, isDefault: true },
       { id: 2, label: '🏠 Domicile', detail: 'Quartier Saré Moussa, Kolda', isDefault: false },
     ]);
     const [showAddAddr, setShowAddAddr] = useState(false);
@@ -663,7 +663,7 @@ function ProducteurProfilContent() {
           <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>🌾 Mon exploitation</h3>
           {[
             { icon: <MapPin size={16} />, label: `${producer.city}, Sénégal` },
-            { icon: <span>📐</span>, label: producer.farmSize },
+            { icon: <span>📐</span>, label: producer.experience },
           ].map((item, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: 14, color: 'var(--text)' }}>
               <span style={{ color: 'var(--text-secondary)' }}>{item.icon}</span>

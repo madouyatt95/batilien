@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { producerMonthlyStats, producerSalesData } from '@/data/mock-orders';
+import { artisanMonthlyStats, artisanSalesData } from '@/data/mock-orders';
 import { products } from '@/data/mock-products';
 import { formatPrice } from '@/lib/utils';
 import { ChevronLeft, ChevronDown, TrendingUp, Eye, Users, ShoppingBag, Heart, Package } from 'lucide-react';
@@ -21,14 +21,14 @@ const months = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
 
 export default function StatistiquesPage() {
   const router = useRouter();
-  const stats = producerMonthlyStats;
+  const stats = artisanMonthlyStats;
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   const [showMonthPicker, setShowMonthPicker] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState('Mai 2024');
   const [showAllProducts, setShowAllProducts] = useState(false);
 
   // ═══ GRAPHE SVG — Courbe lissée ═══
-  const chartData = producerSalesData;
+  const chartData = artisanSalesData;
   const maxSales = Math.max(...chartData.map(d => d.sales));
   const chartW = 320;
   const chartH = 160;

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -33,7 +33,7 @@ function RechercheContent() {
 
   const filtered = useMemo(() => {
     let result = [...products];
-    if (query) result = result.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.producerName.toLowerCase().includes(query.toLowerCase()));
+    if (query) result = result.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.artisanName.toLowerCase().includes(query.toLowerCase()));
     if (selectedCategory) {
       const cat = categories.find(c => c.id === selectedCategory);
       if (cat) result = result.filter(p => p.category === cat.name);

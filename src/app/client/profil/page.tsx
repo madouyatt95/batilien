@@ -7,13 +7,13 @@ import { products } from '@/data/mock-products';
 import { ChevronLeft, LogOut, ChevronRight, ShoppingBag, Heart, Star, MessageCircle, MapPin, Phone, Mail, RefreshCw, Upload, Navigation, Send, Bell, Truck, CreditCard, Edit2, AlertCircle, Mic, Play, Square } from 'lucide-react';
 import { formatPrice, getCurrentLocation } from '@/lib/utils';
 import { useGalsenRegions } from '@/hooks/useGalsenAPI';
-import { specialties as SPECIALTIES_LIST } from '@/data/product-catalog';
+import { metiers as SPECIALTIES_LIST } from '@/data/product-catalog';
 
 type ActivePanel = null | 'infos' | 'adresses' | 'paiement' | 'notifs' | 'favoris' | 'messages' | 'avis' | 'chat' | 'devenir_producteur';
 
 export default function ProfilPage() {
   const router = useRouter();
-  const { user, logout, switchRole, favorites, toggleFavorite, producerRequests, submitProducerRequest } = useAuth();
+  const { user, logout, switchRole, favorites, toggleFavorite, artisanRequests, submitArtisanRequest } = useAuth();
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
   const [editMode, setEditMode] = useState(false);
   const [formData, setFormData] = useState({
@@ -26,19 +26,19 @@ export default function ProfilPage() {
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000); };
   const [savedMsg, setSavedMsg] = useState('');
   const [notifSettings, setNotifSettings] = useState({ orders: true, promos: true, messages: true, newsletter: false });
-  const [formReq, setFormReq] = useState({ farmName: '', region: 'Dakar', department: '', specialties: '' });
+  const [formReq, setFormReq] = useState({ companyName: '', region: 'Dakar', department: '', metiers: '' });
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   
   const toggleSpec = (s: string) => {
     setSelectedSpecialties(prev => {
       const newSpecs = prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s];
-      setFormReq({ ...formReq, specialties: newSpecs.join(', ') });
+      setFormReq({ ...formReq, metiers: newSpecs.join(', ') });
       return newSpecs;
     });
   };
   const { regionNames, getDepartments, loading: regionsLoading } = useGalsenRegions();
 
-  const existingReq = user ? producerRequests.find(r => r.userId === user.id) : null;
+  const existingReq = user ? artisanRequests.find(r => r.userId === user.id) : null;
 
   const handleSave = () => {
     setEditMode(false);
@@ -410,7 +410,7 @@ export default function ProfilPage() {
             <div style={{ background: '#FFFBEB', color: '#B45309', padding: '20px', borderRadius: 12, textAlign: 'center', border: '1px solid #FDE68A', marginTop: 40 }}>
               <span style={{ fontSize: 40, display: 'block', marginBottom: 10 }}>⏳</span>
               <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Demande en cours d'examen</p>
-              <p style={{ fontSize: 13, color: '#92400E' }}>Votre demande pour l'exploitation "{existingReq.farmName}" est en cours de validation par notre équipe d'administration.</p>
+              <p style={{ fontSize: 13, color: '#92400E' }}>Votre demande pour l'exploitation "{existingReq.companyName}" est en cours de validation par notre équipe d'administration.</p>
               <button className="btn btn-outline btn-block" style={{ marginTop: 20 }} onClick={() => setActivePanel(null)}>Retour au profil</button>
             </div>
           ) : existingReq && existingReq.status === 'approuve' ? (
@@ -426,7 +426,7 @@ export default function ProfilPage() {
               
               <div style={{ marginBottom: 16 }}>
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Nom de l'exploitation</label>
-                <input value={formReq.farmName} onChange={e => setFormReq({...formReq, farmName: e.target.value})} placeholder="ex: Ferme du Saloum" style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none' }} />
+                <input value={formReq.companyName} onChange={e => setFormReq({...formReq, companyName: e.target.value})} placeholder="ex: Ferme du Saloum" style={{ width: '100%', padding: '12px 16px', border: '1.5px solid var(--border)', borderRadius: 8, fontSize: 14, outline: 'none' }} />
               </div>
               <div style={{ marginBottom: 16 }}>
                 <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Région</label>
@@ -474,13 +474,13 @@ export default function ProfilPage() {
               </div>
 
               <button className="btn btn-primary btn-block" onClick={() => {
-                if (!user || !formReq.farmName) { showToast('⚠️ Veuillez remplir le nom de l\'exploitation'); return; }
-                submitProducerRequest({
+                if (!user || !formReq.companyName) { showToast('⚠️ Veuillez remplir le nom de l\'exploitation'); return; }
+                submitArtisanRequest({
                   userId: user.id,
                   userName: user.name,
-                  farmName: formReq.farmName,
+                  companyName: formReq.companyName,
                   region: formReq.region,
-                  specialties: formReq.specialties
+                  metiers: formReq.metiers
                 });
               }}>
                 Soumettre ma demande

@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { producerMonthlyStats } from '@/data/mock-orders';
+import { artisanMonthlyStats } from '@/data/mock-orders';
 import { orders } from '@/data/mock-orders';
 import { Bell, Eye, EyeOff, ArrowDownCircle, CloudRain, Sun, TrendingUp, TrendingDown, Users, Truck, Gavel, MapPin, Navigation, Camera, X, Image as ImageIcon } from 'lucide-react';
 import { formatPrice, getStatusLabel, getStatusColor, getStatusBgColor, formatRelativeTime, getCurrentLocation } from '@/lib/utils';
@@ -24,7 +24,7 @@ export default function ProducteurDashboard() {
   const [storyMediaType, setStoryMediaType] = useState<'image' | 'video'>('image');
   const [toast, setToast] = useState<string | null>(null);
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000); };
-  const stats = producerMonthlyStats;
+  const stats = artisanMonthlyStats;
   const { weather, loading: weatherLoading } = useWeather(selectedRegion);
 
   const handleLocateMe = async () => {
@@ -144,12 +144,12 @@ export default function ProducteurDashboard() {
 
         {/* Widgets: IA Météo & Mercuriale - Full width pour mobile */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 24 }}>
-          {/* Widget IA Agro-Météorologique — REAL DATA */}
+          {/* Widget IA Conditions Chantier — REAL DATA */}
           <div className="card" style={{ padding: 0, overflow: 'hidden', border: '1px solid rgba(139, 92, 246, 0.3)' }}>
             <div style={{ background: 'linear-gradient(135deg, #4C1D95 0%, #8B5CF6 100%)', padding: '16px 20px', color: '#fff' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                 <span style={{ fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <TrendingUp size={16} /> IA Agro-Météorologique
+                  <TrendingUp size={16} /> IA Conditions Chantier
                 </span>
                 <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.2)', padding: '4px 8px', borderRadius: 12, backdropFilter: 'blur(4px)' }}>
                   📍 {selectedRegion}
@@ -191,13 +191,13 @@ export default function ProducteurDashboard() {
                   <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>Conseil IA pour aujourd'hui</p>
                   <p style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                     {weather && weather.rainProbability > 60 ? (
-                      <>Risque de pluie à <strong style={{ color: '#EF4444' }}>{weather.rainProbability}%</strong>. L'IA recommande de <strong>suspendre l'irrigation</strong> et de protéger les jeunes pousses.</>
+                      <>Risque de pluie à <strong style={{ color: '#EF4444' }}>{weather.rainProbability}%</strong>. L'IA recommande de <strong>suspendre le coulage du béton</strong> et de bâcher les matériaux sensibles.</>
                     ) : weather && weather.temperature > 35 ? (
-                      <>Températures élevées (<strong style={{ color: '#F59E0B' }}>{weather.temperature}°C</strong>). Privilégiez <strong>l'arrosage tôt le matin</strong> et paillez vos cultures pour conserver l'humidité.</>
+                      <>Températures élevées (<strong style={{ color: '#F59E0B' }}>{weather.temperature}°C</strong>). Privilégiez <strong>le travail en intérieur</strong> ou tôt le matin pour éviter les insolations sur le chantier.</>
                     ) : weather && weather.humidity < 40 ? (
-                      <>Humidité basse (<strong style={{ color: '#F59E0B' }}>{weather.humidity}%</strong>). Augmentez la fréquence d'irrigation et surveillez les signes de stress hydrique.</>
+                      <>Humidité basse (<strong style={{ color: '#F59E0B' }}>{weather.humidity}%</strong>). Attention au séchage trop rapide du béton, <strong>arrosez vos dalles</strong> si nécessaire.</>
                     ) : (
-                      <>Conditions favorables pour vos cultures. Température de <strong>{weather?.temperature}°C</strong> avec <strong>{weather?.humidity}%</strong> d'humidité — idéal pour la croissance.</>
+                      <>Conditions favorables pour vos chantiers en extérieur. Température de <strong>{weather?.temperature}°C</strong> avec <strong>{weather?.humidity}%</strong> d'humidité — idéal pour avancer les travaux.</>
                     )}
                   </p>
                 </div>
@@ -208,32 +208,32 @@ export default function ProducteurDashboard() {
           {/* Widget Mercuriale (Prix du marché Wall Street Style) */}
           <div className="card" style={{ padding: 16, background: '#0F172A', color: '#F8FAFC', border: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <span style={{ fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}><TrendingUp size={16} color="#10B981" /> Agri-Bourse</span>
+              <span style={{ fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}><TrendingUp size={16} color="#10B981" /> Bourse des Matériaux</span>
               <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.1)', padding: '2px 8px', borderRadius: 8 }}>📍 {selectedRegion}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px 80px', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                <span style={{ fontSize: 14, fontWeight: 600 }}>Oignon Local</span>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>Ciment Sococim</span>
                 <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,15 Q10,20 20,10 T40,5 L50,0" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" /></svg>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>450 F</span>
-                  <span style={{ fontSize: 11, color: '#10B981', fontWeight: 700 }}>+12.5%</span>
+                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>4500 F</span>
+                  <span style={{ fontSize: 11, color: '#10B981', fontWeight: 700 }}>+1.5%</span>
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px 80px', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                <span style={{ fontSize: 14, fontWeight: 600 }}>Tomate</span>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>Fer à Béton Ø12</span>
                 <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,5 Q10,0 20,10 T40,15 L50,20" fill="none" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" /></svg>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>800 F</span>
-                  <span style={{ fontSize: 11, color: '#EF4444', fontWeight: 700 }}>-4.2%</span>
+                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>5200 F</span>
+                  <span style={{ fontSize: 11, color: '#EF4444', fontWeight: 700 }}>-2.1%</span>
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px 80px', alignItems: 'center', padding: '8px 0' }}>
-                <span style={{ fontSize: 14, fontWeight: 600 }}>Mangue Kent</span>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>Sable de Rivière</span>
                 <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,18 Q15,10 25,5 T45,2 L50,0" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" /></svg>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>1200 F</span>
-                  <span style={{ fontSize: 11, color: '#10B981', fontWeight: 700 }}>+8.4%</span>
+                  <span style={{ fontSize: 14, fontWeight: 800, display: 'block' }}>15000 F</span>
+                  <span style={{ fontSize: 11, color: '#10B981', fontWeight: 700 }}>+4.4%</span>
                 </div>
               </div>
             </div>
@@ -344,18 +344,18 @@ export default function ProducteurDashboard() {
           </div>
         </div>
 
-        {/* ═══ ANTI-GASPILLAGE INTELLIGENT ═══ */}
+        {/* ═══ GESTION DES STOCKS INTELLIGENTE ═══ */}
         <div className="card" style={{ padding: 16, marginBottom: 24, border: '1px solid #FECACA', background: '#FFF5F5' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>🤖</div>
             <div>
-              <p style={{ fontWeight: 700, fontSize: 14, color: '#DC2626' }}>Anti-Gaspillage IA</p>
+              <p style={{ fontWeight: 700, fontSize: 14, color: '#DC2626' }}>Gestion des Stocks IA</p>
               <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Suggestions basées sur vos stocks</p>
             </div>
           </div>
           {[
-            { product: 'Tomates Roma', reason: 'Stock élevé (120 Kg)', suggestion: 'Lancer une vente flash -30%', icon: '🍅', urgency: 'high' },
-            { product: 'Mangues Kent', reason: 'En saison depuis 3 semaines', suggestion: 'Proposer en lot groupé', icon: '🥭', urgency: 'medium' },
+            { product: 'Ciment Sococim', reason: 'Stock élevé (120 Sacs)', suggestion: 'Lancer un déstockage -10%', icon: '🧱', urgency: 'high' },
+            { product: 'Peinture Batimat', reason: 'En stock depuis 3 mois', suggestion: 'Proposer en lot groupé', icon: '🪣', urgency: 'medium' },
           ].map((alert, i) => (
             <div key={i} style={{ display: 'flex', gap: 12, padding: '10px 0', borderTop: i > 0 ? '1px solid #FECACA' : 'none' }}>
               <span style={{ fontSize: 24 }}>{alert.icon}</span>
@@ -413,7 +413,7 @@ export default function ProducteurDashboard() {
               <h2 style={{ fontSize: 18, fontWeight: 700 }}>📸 Créer une Story</h2>
               <button onClick={() => { setShowStoryModal(false); setStoryPreview(null); }} style={{ background: 'var(--bg)', width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={20} /></button>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Partagez un moment de votre exploitation. La story reste visible pendant 24h. Vidéos limitées à 15 secondes.</p>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>Partagez l'avancement de votre chantier. La story reste visible pendant 24h. Vidéos limitées à 15 secondes.</p>
             <form onSubmit={handleCreateStory} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {/* Preview or Capture */}
               {storyPreview ? (
@@ -445,7 +445,7 @@ export default function ProducteurDashboard() {
               )}
               <div>
                 <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Légende (optionnelle)</label>
-                <input value={storyCaption} onChange={e => setStoryCaption(e.target.value)} placeholder="Ex: Récolte du jour 🌾" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
+                <input value={storyCaption} onChange={e => setStoryCaption(e.target.value)} placeholder="Ex: Avancement du chantier 🏗️" style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }} />
               </div>
               <button type="submit" className="btn btn-primary btn-block btn-lg" style={{ background: '#7C3AED', borderColor: '#7C3AED' }}>{storyPreview ? '🚀 Publier la Story' : 'Choisissez une source'}</button>
             </form>

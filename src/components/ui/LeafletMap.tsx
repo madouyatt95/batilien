@@ -8,7 +8,7 @@ interface MapMarker {
   lng: number;
   name: string;
   producers: number;
-  specialties: string[];
+  metiers: string[];
 }
 
 interface LeafletMapProps {
@@ -88,7 +88,7 @@ export default function LeafletMap({ markers, onMarkerClick, center = [14.5, -14
         <div style="text-align:center;min-width:150px;">
           <strong style="font-size:14px;">${m.name}</strong><br/>
           <span style="color:#666;font-size:12px;">${m.producers} producteurs</span><br/>
-          <span style="font-size:11px;color:#0B6B32;">${m.specialties.join(', ')}</span>
+          <span style="font-size:11px;color:#0B6B32;">${m.metiers.join(', ')}</span>
         </div>
       `);
       marker.on('click', () => onMarkerClick(m));

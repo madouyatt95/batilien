@@ -25,11 +25,11 @@ export interface BuyerProfile extends User {
   favorites: string[];
 }
 
-export interface ProducerProfile extends User {
+export interface ArtisanProfile extends User {
   role: 'artisan';
-  farmName: string;
-  farmSize: string;
-  specialties: string[];
+  companyName: string;
+  experience: string;
+  metiers: string[];
   isVerified: boolean;
   rating: number;
   reviewCount: number;
@@ -44,13 +44,13 @@ export interface AdminProfile extends User {
   isSuperAdmin: boolean;
 }
 
-export interface ProducerRequest {
+export interface ArtisanRequest {
   id: string;
   userId: string;
   userName: string;
-  farmName: string;
+  companyName: string;
   region: string;
-  specialties: string;
+  metiers: string;
   status: 'en_attente' | 'approuve' | 'rejete';
   createdAt: string;
 }
@@ -74,7 +74,7 @@ export interface Tender {
 export interface TenderBid {
   id: string;
   tenderId: string;
-  producerName: string;
+  artisanName: string;
   pricePerUnit: number;
   availableQuantity: number;
   message: string;
@@ -111,9 +111,9 @@ export interface Product {
   stock: number;
   description: string;
   images: string[];
-  producerId: string;
-  producerName: string;
-  farmName: string;
+  artisanId: string;
+  artisanName: string;
+  companyName: string;
   region: string;
   city: string;
   status: 'en_vente' | 'en_rupture' | 'brouillon';
@@ -127,7 +127,7 @@ export interface Product {
   views: number;
   createdAt: string;
   isPreorder?: boolean;
-  harvestDate?: string;
+  availabilityDate?: string;
   minProOrderQuantity?: number;
 }
 
@@ -184,7 +184,7 @@ export interface Payment {
 
 export interface Withdrawal {
   id: string;
-  producerId: string;
+  artisanId: string;
   amount: number;
   method: string;
   status: 'en_attente' | 'traite' | 'refuse';
@@ -215,7 +215,7 @@ export interface Notification {
 
 export interface AdminStats {
   totalUsers: number;
-  totalProducers: number;
+  totalArtisans: number;
   totalBuyers: number;
   totalOrders: number;
   totalSales: number;

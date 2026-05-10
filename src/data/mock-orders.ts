@@ -175,7 +175,7 @@ export const mockOrders: Order[] = [
 
 export const adminStats: AdminStats = {
   totalUsers: 8540,
-  totalProducers: 1250,
+  totalArtisans: 1250,
   totalBuyers: 7290,
   totalOrders: 2845,
   totalSales: 185600000,
@@ -228,7 +228,7 @@ export const alerts: AlertItem[] = [
   { id: 'alert-5', label: 'Paiements en attente de retrait', count: 9, type: 'info' },
 ];
 
-export const producerMonthlyStats = {
+export const artisanMonthlyStats = {
   totalSales: 8450000,
   totalOrders: 42,
   productsSold: '850 Sacs',
@@ -245,7 +245,7 @@ export const producerMonthlyStats = {
   profitGrowth: 25,
 };
 
-export const producerSalesData: SalesDataPoint[] = [
+export const artisanSalesData: SalesDataPoint[] = [
   { date: '1 mai', sales: 950000, orders: 5 },
   { date: '6 mai', sales: 1800000, orders: 8 },
   { date: '11 mai', sales: 1200000, orders: 6 },

@@ -56,7 +56,7 @@ export default function ContractPage() {
             <div style={{ padding: 16, background: '#F0FDF4', borderRadius: 12, border: '1px solid #DCFCE7' }}>
               <p style={{ fontSize: 11, fontWeight: 700, color: '#065F46', textTransform: 'uppercase', marginBottom: 8 }}>Le Vendeur (Producteur)</p>
               <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 4 }}>{producerUser.name}</p>
-              <p style={{ fontSize: 13, color: '#374151' }}>{producerUser.farmName}</p>
+              <p style={{ fontSize: 13, color: '#374151' }}>{producerUser.companyName}</p>
               <p style={{ fontSize: 13, color: '#374151' }}>{producerUser.city}, {producerUser.region}</p>
               <p style={{ fontSize: 13, color: '#374151' }}>Tél : {producerUser.phone}</p>
             </div>

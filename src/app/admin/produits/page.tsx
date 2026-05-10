@@ -45,7 +45,7 @@ export default function AdminProduitsPage() {
                 <td>{p.category}</td>
                 <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{formatPrice(p.price)}/{p.unit}</td>
                 <td>{p.stock} {p.unit}</td>
-                <td>{p.producerName}</td>
+                <td>{p.artisanName}</td>
                 <td><span className="badge" style={{ background: getStatusBgColor(p.status), color: getStatusColor(p.status) }}>{getStatusLabel(p.status)}</span></td>
                 <td>
                   <div style={{ display: 'flex', gap: 8 }}>
